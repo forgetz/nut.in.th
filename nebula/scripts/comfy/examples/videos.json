@@ -1,0 +1,8 @@
+[
+  {"name": "g-balloons", "image": "./out/g2-balloons.png",
+   "prompt": "The sunrise photograph of hot air balloons over Cappadocia from <Picture 1>. The balloons rise and drift slowly across the soft pink sky, morning mist moves gently through the valleys. Keep it a realistic photograph. Very slow camera pan. Quiet morning wind and the occasional burner sound.",
+   "width": 864, "height": 480, "seconds": 5, "seed": 51},
+  {"name": "g-manta", "image": "./out/g2-manta.png",
+   "prompt": "The underwater photograph from <Picture 1>. The two manta rays glide slowly and gracefully through the deep blue water, their wings flapping softly, sun rays shimmer down from the surface, tiny particles float by, the diver hovers in the distance. Keep it a realistic photograph. Slow drifting camera. Muffled underwater ambience.",
+   "width": 864, "height": 480, "seconds": 5, "seed": 52}
+]

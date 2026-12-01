@@ -84,3 +84,4 @@ The UI follows the [unslop](https://github.com/heydamir/unslop) rules: one ink n
 - About: `src/assets/about.jpg`; NebulaStudio page: `src/assets/nebula-studio.jpg`; 404: `src/assets/404.jpg`; share image: `public/og.jpg`
 
 Generated images and clips were made with ComfyUI (Qwen Image 2.1 and MiniMax H3 image-to-video).
+- ComfyUI helper scripts: `scripts/comfy/` (see its README)
