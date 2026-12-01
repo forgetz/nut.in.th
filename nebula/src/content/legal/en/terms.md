@@ -1,12 +1,24 @@
 ---
 title: Terms of service
-summary: The conditions for visiting nut.in.th and using its content
-updated: 2026-11-15
+summary: The conditions for using nut.in.th and its apps (NebulaStudio, Lunax Gold, Hyperion, 24fps, Polaris)
+updated: 2026-12-01
 ---
 
 ## Acceptance
 
-nut.in.th ("the site") is a personal portfolio published under the name Nebula. By visiting or using the site you agree to these terms. If you do not agree, please stop using the site.
+nut.in.th ("the site") is a personal portfolio published under the name Nebula. These terms also cover the apps run by its owner on its sub-domains: NebulaStudio (nebula.nut.in.th), Lunax Gold (lunax.nut.in.th), Hyperion (hyperion.nut.in.th), 24fps (24fps.nut.in.th) and Polaris (polaris.nut.in.th). By visiting the site or using an app you agree to these terms and to the [privacy policy](/en/privacy/). If you do not agree, please stop using them.
+
+## The apps
+
+- The apps are private tools. Only Google accounts the owner has approved can sign in, and the owner may add or remove accounts at any time
+- You are responsible for what you do in an app and for the content you add to it, and you must have the rights to that content
+- The apps are provided as is. Results can fail or be delayed, for example because of limits or outages of outside services. Check anything important yourself
+- Lunax Gold shows information about an automated trading bot. Nothing in it is financial advice, and trading carries risk of loss
+- You can stop using an app and remove its access to your Google account at any time at [myaccount.google.com/permissions](https://myaccount.google.com/permissions)
+
+## NebulaStudio and YouTube
+
+NebulaStudio uploads Shorts to YouTube channels you connect, only when you publish or schedule them. It uses YouTube API Services, so by using it you agree to be bound by the [YouTube Terms of Service](https://www.youtube.com/t/terms) and the [Google Privacy Policy](https://policies.google.com/privacy). What you upload must follow YouTube's Community Guidelines.
 
 ## Content on the site
 

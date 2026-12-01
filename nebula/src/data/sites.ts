@@ -1,7 +1,8 @@
 // Sub-sites under nut.in.th, shown on the /sites/ page.
-// Add, remove or reorder entries here. Descriptions are PLACEHOLDERS — replace with what each site really is.
+// Cover images live in src/assets/sites/<id>.(png|jpg|webp) and are optional.
 
 export interface SubSite {
+  id: string; // matches the cover file name
   host: string; // e.g. 'lunax.nut.in.th'
   name: string;
   description: { th: string; en: string };
@@ -11,22 +12,49 @@ export interface SubSite {
 
 export const subSites: SubSite[] = [
   {
+    id: 'nebula',
     host: 'nebula.nut.in.th',
     name: 'NebulaStudio',
     description: {
-      th: 'เครื่องมือเตรียมและอัปโหลด YouTube Shorts ไปยังช่องของคุณเอง ใช้ได้เฉพาะบัญชีที่ได้รับอนุญาต',
-      en: 'YouTube Shorts automation: prepare Shorts and publish them to your own channel. Approved accounts only',
+      th: 'เตรียมและอัปโหลด YouTube Shorts ไปยังช่องของคุณเองแบบอัตโนมัติ',
+      en: 'YouTube Shorts automation: prepare Shorts and publish them to your own channel',
     },
-    status: 'live',
     href: '/nebula-studio/',
   },
   {
+    id: 'lunax',
     host: 'lunax.nut.in.th',
-    name: 'Lunax',
+    name: 'Lunax Gold',
     description: {
-      th: 'คำอธิบายชั่วคราว ใส่ว่าเว็บนี้คืออะไรและใช้ทำอะไร',
-      en: 'Placeholder description. Say what this site is and what it is for',
+      th: 'แดชบอร์ดบอทเทรดทองบน MetaTrader 5',
+      en: 'Dashboard for a gold trading bot on MetaTrader 5',
     },
-    status: 'live',
+  },
+  {
+    id: 'hyperion',
+    host: 'hyperion.nut.in.th',
+    name: 'Hyperion',
+    description: {
+      th: 'Idea Autopilot บอทที่จดไอเดีย แล้วค้นคว้าและลงมือสร้างให้ตอนเราไม่อยู่',
+      en: 'Idea Autopilot: a bot that collects ideas, then researches and builds them while you are away',
+    },
+  },
+  {
+    id: '24fps',
+    host: '24fps.nut.in.th',
+    name: '24fps',
+    description: {
+      th: 'สตูดิโอทำหนังด้วย AI ใช้โมเดลวิดีโอ ComfyUI ที่รันในเครื่อง',
+      en: 'AI film studio that makes films with local ComfyUI video models',
+    },
+  },
+  {
+    id: 'polaris',
+    host: 'polaris.nut.in.th',
+    name: 'Polaris',
+    description: {
+      th: 'จัดการ Cloudflare Tunnel ของเครื่อง ให้เว็บในเครือทั้งหมดออกอินเทอร์เน็ตได้',
+      en: 'Cloudflare Tunnel manager that puts the apps on this machine online',
+    },
   },
 ];

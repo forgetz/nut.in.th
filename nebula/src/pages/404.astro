@@ -1,23 +1,51 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
+
+const found = import.meta.glob<{ default: ImageMetadata }>('../assets/404.{png,jpg,jpeg,webp}', { eager: true });
+const art = Object.values(found)[0]?.default;
 ---
 
 <BaseLayout lang="en" title="Page not found" noAlternates>
   <section class="nf">
-    <div class="container">
-      <p class="code mono muted">404</p>
-      <h1>Page not found <span lang="th" class="th">· ไม่พบหน้านี้</span></h1>
-      <p class="secondary">The link may have changed. ลิงก์อาจเปลี่ยนไปแล้ว</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="/th/">หน้าแรก <Icon name="arrow-right" /></a>
-        <a class="btn btn-quiet" href="/en/">Home</a>
+    <div class="container grid">
+      <div>
+        <p class="code mono muted">404</p>
+        <h1>Page not found <span lang="th" class="th">· ไม่พบหน้านี้</span></h1>
+        <p class="secondary">The link may have changed. ลิงก์อาจเปลี่ยนไปแล้ว</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="/th/">หน้าแรก <Icon name="arrow-right" /></a>
+          <a class="btn btn-quiet" href="/en/">Home</a>
+        </div>
       </div>
+      {art && <Image class="art" src={art} alt="A small satellite drifting alone in dark space" widths={[480, 800]} sizes="(max-width: 720px) 100vw, 520px" format="webp" quality={75} />}
     </div>
   </section>
 </BaseLayout>
 
 <style>
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--s-12);
+  }
+  .art {
+    width: 100%;
+    height: auto;
+    border-radius: var(--r-card);
+    border: 1px solid var(--line);
+  }
+  @media (max-width: 720px) {
+    .grid {
+      grid-template-columns: 1fr;
+      gap: var(--s-8);
+    }
+    .art {
+      order: -1;
+    }
+  }
   .nf {
     padding-block: var(--s-24) var(--s-32);
   }

@@ -50,7 +50,12 @@ const ogLocale = lang === 'th' ? 'th_TH' : 'en_US';
     <meta property="og:description" content={desc} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={ogLocale} />
+    <meta property="og:image" content="https://nut.in.th/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Nebula · nut.in.th" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://nut.in.th/og.jpg" />
     <slot name="head" />
   </head>
   <body>

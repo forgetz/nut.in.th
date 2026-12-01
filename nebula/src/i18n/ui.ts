@@ -50,7 +50,7 @@ export const ui = {
     'work.back': 'กลับไปหน้าผลงาน',
     // PLACEHOLDER: about copy
     'gallery.title': 'แกลเลอรี',
-    'gallery.lead': 'ภาพที่สร้างด้วย ComfyUI งานทดลองเรื่องแสง สี และอวกาศ',
+    'gallery.lead': 'ภาพที่สร้างด้วย ComfyUI',
     'gallery.latest': 'ภาพล่าสุด',
     'gallery.all': 'ดูทั้งหมด',
     'gallery.empty': 'ยังไม่มีภาพในแกลเลอรี',
@@ -101,7 +101,7 @@ export const ui = {
     'work.visit': 'Visit site',
     'work.back': 'Back to work',
     'gallery.title': 'Gallery',
-    'gallery.lead': 'Images made with ComfyUI, experiments in light, colour and space',
+    'gallery.lead': 'Images made with ComfyUI',
     'gallery.latest': 'Latest images',
     'gallery.all': 'See all',
     'gallery.empty': 'No images in the gallery yet',

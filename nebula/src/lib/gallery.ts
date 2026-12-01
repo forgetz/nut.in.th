@@ -28,6 +28,8 @@ function readCaption(base: string, lang: Lang) {
   return null;
 }
 
+const dayOf = (d: Date) => Math.floor(d.getTime() / 86_400_000);
+
 export function getGallery(lang: Lang): GalleryItem[] {
   return Object.entries(files)
     .map(([key, mod]) => {
@@ -47,5 +49,6 @@ export function getGallery(lang: Lang): GalleryItem[] {
         date,
       };
     })
-    .sort((a, b) => b.date.getTime() - a.date.getTime());
+    // Newest first by day; files from the same day (e.g. a fresh git checkout) fall back to name order
+    .sort((a, b) => dayOf(b.date) - dayOf(a.date) || a.id.localeCompare(b.id));
 }

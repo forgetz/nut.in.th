@@ -33,3 +33,7 @@ ErrorDocument 404 /404.html
 <IfModule mod_deflate.c>
   AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript image/svg+xml application/xml text/xml text/plain
 </IfModule>
+
+# NebulaStudio legal pages moved to the shared policy (keep old links from the Google consent screen working)
+RedirectMatch 301 ^/nebula-studio/privacy/?$ https://nut.in.th/en/privacy/
+RedirectMatch 301 ^/nebula-studio/terms/?$ https://nut.in.th/en/terms/

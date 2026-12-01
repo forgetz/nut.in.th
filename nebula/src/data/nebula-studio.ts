@@ -8,8 +8,8 @@ export const studio = {
   appUrl: 'https://nebula.nut.in.th/login',
   appHost: 'nebula.nut.in.th',
   home: '/nebula-studio/',
-  privacy: '/nebula-studio/privacy/',
-  terms: '/nebula-studio/terms/',
+  privacy: '/en/privacy/',
+  terms: '/en/terms/',
   developer: `${site.owner} · nut.in.th`,
   email: site.email, // CONFIRM: inbox for privacy and deletion requests
 };

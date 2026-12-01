@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
 import Icon from '../../components/Icon.astro';
 import { langs, useT, type Lang } from '../../i18n/ui';
 import { subSites } from '../../data/sites';
@@ -10,6 +11,12 @@ export function getStaticPaths() {
 
 const lang = Astro.params.lang as Lang;
 const t = useT(lang);
+
+// Optional cover per site: src/assets/sites/<id>.(png|jpg|webp)
+const coverFiles = import.meta.glob<{ default: ImageMetadata }>('../../assets/sites/*.{png,jpg,jpeg,webp}', { eager: true });
+const covers: Record<string, ImageMetadata> = Object.fromEntries(
+  Object.entries(coverFiles).map(([file, mod]) => [file.split('/').pop()!.replace(/\.[^.]+$/, ''), mod.default]),
+);
 ---
 
 <BaseLayout lang={lang} title={t('sites.title')} description={t('sites.lead')}>
@@ -27,13 +34,18 @@ const t = useT(lang);
           subSites.map((s, i) => (
             <li class="enter" style={`--i:${Math.min(i + 2, 5)}`}>
               <a class="site" href={s.href ?? `https://${s.host}/`} rel="noopener">
-                <span class="top">
-                  <span class="name">{s.name}</span>
-                  <Icon name="arrow-up-right" class="arrow" />
+                {covers[s.id] && (
+                  <Image class="cover" src={covers[s.id]} alt="" widths={[480, 800]} sizes="(max-width: 720px) 100vw, 360px" format="webp" quality={75} />
+                )}
+                <span class="body">
+                  <span class="top">
+                    <span class="name">{s.name}</span>
+                    <Icon name="arrow-up-right" class="arrow" />
+                  </span>
+                  <span class="host mono">{s.host}</span>
+                  <span class="desc secondary">{s.description[lang]}</span>
+                  {s.status === 'wip' && <span class="status muted">{t('sites.wip')}</span>}
                 </span>
-                <span class="host mono">{s.host}</span>
-                <span class="desc secondary">{s.description[lang]}</span>
-                {s.status === 'wip' && <span class="status muted">{t('sites.wip')}</span>}
               </a>
             </li>
           ))
@@ -72,9 +84,8 @@ const t = useT(lang);
   .site {
     display: flex;
     flex-direction: column;
-    gap: var(--s-2);
     height: 100%;
-    padding: var(--s-6);
+    overflow: hidden;
     border-radius: var(--r-card);
     background: var(--card);
     border: 1px solid var(--line);
@@ -86,6 +97,23 @@ const t = useT(lang);
   .site:hover {
     background: var(--raised);
     border-color: var(--line-strong);
+  }
+
+  .site :global(.cover) {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    object-fit: cover;
+    border-bottom: 1px solid var(--line);
+    background: var(--raised);
+  }
+
+  .body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: var(--s-2);
+    padding: var(--s-5) var(--s-6) var(--s-6);
   }
 
   .top {
