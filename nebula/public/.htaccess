@@ -37,3 +37,9 @@ ErrorDocument 404 /404.html
 # NebulaStudio legal pages moved to the shared policy (keep old links from the Google consent screen working)
 RedirectMatch 301 ^/nebula-studio/privacy/?$ https://nut.in.th/en/privacy/
 RedirectMatch 301 ^/nebula-studio/terms/?$ https://nut.in.th/en/terms/
+
+# Video
+AddType video/mp4 .mp4
+<IfModule mod_expires.c>
+  ExpiresByType video/mp4 "access plus 1 year"
+</IfModule>

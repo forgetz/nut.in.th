@@ -14,6 +14,11 @@ const found = import.meta.glob<{ default: ImageMetadata }>('../assets/hero-nebul
   eager: true,
 });
 const photo = Object.values(found)[0]?.default;
+
+// Optional motion: src/assets/hero.mp4 starts on the same frame as the photo, plays once and stops on its
+// last frame. Not loaded at all for prefers-reduced-motion or data-saver visitors.
+const clips = import.meta.glob<string>('../assets/hero.mp4', { eager: true, query: '?url', import: 'default' });
+const clip = Object.values(clips)[0];
 ---
 
 <section class="hero" aria-labelledby="hero-title">
@@ -32,6 +37,7 @@ const photo = Object.values(found)[0]?.default;
       />
     )
   }
+  {photo && clip && <video class="photo motion" data-src={clip} muted playsinline preload="none" aria-hidden="true" tabindex="-1" />}
   <div class="container inner">
     <div class="copy">
       <p class="eyebrow mono enter" style="--i:0">{t('hero.eyebrow')}</p>
@@ -47,6 +53,17 @@ const photo = Object.values(found)[0]?.default;
     </div>
   </div>
 </section>
+
+<script>
+  const v = document.querySelector<HTMLVideoElement>('.hero video.motion');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+  if (v && !reduce && !saveData && v.dataset.src) {
+    v.addEventListener('playing', () => v.classList.add('is-on'), { once: true });
+    v.src = v.dataset.src;
+    v.play().catch(() => {});
+  }
+</script>
 
 <style>
   /* The hero is always dark: it sits on the night sky regardless of color scheme. */
@@ -70,6 +87,15 @@ const photo = Object.values(found)[0]?.default;
     height: 100%;
     object-fit: cover;
     object-position: 70% 50%;
+  }
+
+  /* The clip sits on top of the photo and fades in only once it is actually playing */
+  .motion {
+    opacity: 0;
+    transition: opacity 600ms var(--ease);
+  }
+  .motion.is-on {
+    opacity: 1;
   }
 
   /* Neutral scrim (no hue) so the text side stays readable on any photo */

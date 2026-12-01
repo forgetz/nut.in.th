@@ -75,3 +75,12 @@ Manual alternative: run `npm run build` and upload the **contents** of `dist/` (
 ## Design
 
 The UI follows the [unslop](https://github.com/heydamir/unslop) rules: one ink neutral ramp, three text roles, one teal accent, a 4px spacing scale, IBM Plex Sans/Sans Thai/Mono (self-hosted), no gradients, glows or looping motion. "Nebula" lives in the name and in one real photograph in the hero. The rest of the interface stays quiet.
+
+## Images and video
+
+- Hero: `src/assets/hero-nebula.jpg` (photo) + optional `src/assets/hero.mp4` (plays once, stops on the last frame, skipped for reduced motion / data saver)
+- Sub-site cards: `src/assets/sites/<id>.jpg` + optional `<id>.mp4` (plays on hover or focus)
+- Gallery: `gallery/<name>.jpg` + optional `<name>.mp4`
+- About: `src/assets/about.jpg`; NebulaStudio page: `src/assets/nebula-studio.jpg`; 404: `src/assets/404.jpg`; share image: `public/og.jpg`
+
+Generated images and clips were made with ComfyUI (Qwen Image 2.1 and MiniMax H3 image-to-video).

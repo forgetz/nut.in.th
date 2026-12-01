@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Hero from '../../components/Hero.astro';
 import ProjectList from '../../components/ProjectList.astro';
+import { Image } from 'astro:assets';
 import Icon from '../../components/Icon.astro';
 import GalleryGrid from '../../components/GalleryGrid.astro';
 import { getGallery } from '../../lib/gallery';
@@ -18,6 +19,9 @@ const projects = await getProjects(lang);
 const featured = projects.filter((p) => p.data.featured).slice(0, 4);
 const shown = featured.length ? featured : projects.slice(0, 4);
 const gallery = getGallery(lang);
+const aboutArt = Object.values(
+  import.meta.glob<{ default: ImageMetadata }>('../../assets/about.{jpg,jpeg,png,webp}', { eager: true }),
+)[0]?.default;
 ---
 
 <BaseLayout lang={lang}>
@@ -56,7 +60,12 @@ const gallery = getGallery(lang);
   <section class="section" id="about" aria-labelledby="about-title">
     <div class="container split">
       <h2 id="about-title" class="section-title">{t('about.title')}</h2>
-      <p class="body">{t('about.body')}</p>
+      <div class="body">
+        <p>{t('about.body')}</p>
+        {aboutArt && (
+          <Image class="about-art" src={aboutArt} alt="" widths={[640, 1040]} sizes="(max-width: 720px) 100vw, 680px" format="webp" quality={78} loading="lazy" />
+        )}
+      </div>
     </div>
   </section>
 
@@ -124,6 +133,14 @@ const gallery = getGallery(lang);
     font-size: var(--fs-18);
     line-height: 1.7;
     color: var(--text-2);
+  }
+
+  .about-art {
+    width: 100%;
+    height: auto;
+    margin-top: var(--s-8);
+    border-radius: var(--r-card);
+    border: 1px solid var(--line);
   }
 
   .contact-actions {

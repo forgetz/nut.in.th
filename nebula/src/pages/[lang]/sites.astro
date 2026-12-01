@@ -17,6 +17,11 @@ const coverFiles = import.meta.glob<{ default: ImageMetadata }>('../../assets/si
 const covers: Record<string, ImageMetadata> = Object.fromEntries(
   Object.entries(coverFiles).map(([file, mod]) => [file.split('/').pop()!.replace(/\.[^.]+$/, ''), mod.default]),
 );
+// Optional short clip per site: src/assets/sites/<id>.mp4, played only on hover / keyboard focus
+const clipFiles = import.meta.glob<string>('../../assets/sites/*.mp4', { eager: true, query: '?url', import: 'default' });
+const clips: Record<string, string> = Object.fromEntries(
+  Object.entries(clipFiles).map(([file, url]) => [file.split('/').pop()!.replace(/\.mp4$/, ''), url]),
+);
 ---
 
 <BaseLayout lang={lang} title={t('sites.title')} description={t('sites.lead')}>
@@ -35,7 +40,10 @@ const covers: Record<string, ImageMetadata> = Object.fromEntries(
             <li class="enter" style={`--i:${Math.min(i + 2, 5)}`}>
               <a class="site" href={s.href ?? `https://${s.host}/`} rel="noopener">
                 {covers[s.id] && (
-                  <Image class="cover" src={covers[s.id]} alt="" widths={[480, 800]} sizes="(max-width: 720px) 100vw, 360px" format="webp" quality={75} />
+                  <span class="media">
+                    <Image class="cover" src={covers[s.id]} alt="" widths={[480, 800]} sizes="(max-width: 720px) 100vw, 360px" format="webp" quality={75} />
+                    {clips[s.id] && <video class="clip" data-src={clips[s.id]} muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" />}
+                  </span>
                 )}
                 <span class="body">
                   <span class="top">
@@ -54,6 +62,31 @@ const covers: Record<string, ImageMetadata> = Object.fromEntries(
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  // Card clips: play while hovered or focused, reset when left. Skipped for touch-only devices and reduced motion.
+  const canHover = window.matchMedia('(hover: hover)').matches;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (canHover && !reduce) {
+    document.querySelectorAll<HTMLAnchorElement>('.site').forEach((card) => {
+      const v = card.querySelector<HTMLVideoElement>('video.clip');
+      if (!v) return;
+      const start = () => {
+        if (!v.src && v.dataset.src) v.src = v.dataset.src;
+        v.play().then(() => v.classList.add('is-on')).catch(() => {});
+      };
+      const stop = () => {
+        v.classList.remove('is-on');
+        v.pause();
+        v.currentTime = 0;
+      };
+      card.addEventListener('mouseenter', start);
+      card.addEventListener('focus', start);
+      card.addEventListener('mouseleave', stop);
+      card.addEventListener('blur', stop);
+    });
+  }
+</script>
 
 <style>
   .page {
@@ -99,7 +132,27 @@ const covers: Record<string, ImageMetadata> = Object.fromEntries(
     border-color: var(--line-strong);
   }
 
+  .media {
+    position: relative;
+    display: block;
+  }
+
+  .clip {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 200ms var(--ease);
+  }
+
+  .clip.is-on {
+    opacity: 1;
+  }
+
   .site :global(.cover) {
+    display: block;
     width: 100%;
     aspect-ratio: 16 / 9;
     height: auto;

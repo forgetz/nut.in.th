@@ -2,10 +2,15 @@
 // Public home page for NebulaStudio — the "Application home page" in Google Cloud Console.
 // Everything here is plain HTML: no login, no redirect, readable without JavaScript.
 import StudioLayout from '../../layouts/StudioLayout.astro';
+import { Image } from 'astro:assets';
 import Icon from '../../components/Icon.astro';
 import { studio, scopes, limitedUse } from '../../data/nebula-studio';
 
 const purpose = 'NebulaStudio helps you prepare YouTube Shorts and publish them to your own YouTube channel';
+
+const art = Object.values(
+  import.meta.glob<{ default: ImageMetadata }>('../../assets/nebula-studio.{jpg,jpeg,png,webp}', { eager: true }),
+)[0]?.default;
 
 const steps = [
   { title: 'Sign in with Google', body: 'Use the Google account the owner has added to NebulaStudio. Other accounts cannot sign in.' },
@@ -33,6 +38,14 @@ const steps = [
       </p>
     </div>
   </section>
+
+  {
+    art && (
+      <div class="container">
+        <Image class="art" src={art} alt="A dark editing desk with a phone on a tripod, ready to record a vertical video" widths={[800, 1280, 1600]} sizes="(max-width: 1184px) 100vw, 1120px" format="webp" quality={78} />
+      </div>
+    )
+  }
 
   <section class="section" aria-labelledby="how">
     <div class="container">
@@ -155,6 +168,13 @@ const steps = [
 
   h2.section-title {
     margin-bottom: var(--s-6);
+  }
+
+  .art {
+    width: 100%;
+    height: auto;
+    border-radius: var(--r-card);
+    border: 1px solid var(--line);
   }
 
   .steps {

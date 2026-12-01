@@ -5,6 +5,8 @@ year: 2026
 role: Design and development
 stack: [Astro, TypeScript, CSS]
 link: https://nut.in.th
+cover: ../../../assets/work/nebula.jpg
+coverAlt: "Screenshot of Nebula — nut.in.th"
 featured: true
 ---
 

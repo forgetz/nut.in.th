@@ -1,6 +1,7 @@
 // Gallery: every image in nebula/gallery/ becomes an entry at build time.
 // Optional caption files next to an image: <name>.txt (English / default) and <name>.th.txt (Thai).
 // First line = title, remaining lines = description.
+// Optional video: <name>.mp4 next to the image. The image is the poster; the video plays in the viewer.
 import fs from 'node:fs';
 import path from 'node:path';
 import type { Lang } from '../i18n/ui';
@@ -8,6 +9,7 @@ import type { Lang } from '../i18n/ui';
 const files = import.meta.glob<{ default: ImageMetadata }>('/gallery/*.{png,jpg,jpeg,webp,avif,PNG,JPG,JPEG,WEBP}', {
   eager: true,
 });
+const videos = import.meta.glob<string>('/gallery/*.mp4', { eager: true, query: '?url', import: 'default' });
 
 export interface GalleryItem {
   id: string;
@@ -15,6 +17,7 @@ export interface GalleryItem {
   title: string;
   description: string;
   date: Date;
+  video?: string;
 }
 
 function readCaption(base: string, lang: Lang) {
@@ -47,6 +50,7 @@ export function getGallery(lang: Lang): GalleryItem[] {
         title: caption?.title ?? '',
         description: caption?.description ?? '',
         date,
+        video: videos[`/gallery/${name}.mp4`],
       };
     })
     // Newest first by day; files from the same day (e.g. a fresh git checkout) fall back to name order
