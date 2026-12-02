@@ -9,6 +9,7 @@ import SpaceBackdrop from '../../components/SpaceBackdrop.astro';
 import { getGallery } from '../../lib/gallery';
 import { langs, useT, localizePath, site, type Lang } from '../../i18n/ui';
 import { getProjects } from '../../lib/content';
+import { ogImage, breadcrumbLd, projectLd, articleLd, websiteLd } from '../../lib/seo';
 
 export function getStaticPaths() {
   return langs.map((lang) => ({ params: { lang } }));
@@ -25,7 +26,7 @@ const aboutArt = Object.values(
 )[0]?.default;
 ---
 
-<BaseLayout lang={lang}>
+<BaseLayout lang={lang} image={ogImage(`${lang}/home`)} jsonLd={websiteLd(lang, t('meta.description'))}>
   <Hero lang={lang} />
 
   <section class="section" id="work" aria-labelledby="work-title">

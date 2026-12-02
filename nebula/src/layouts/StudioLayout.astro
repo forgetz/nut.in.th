@@ -10,6 +10,7 @@ import '@fontsource/chakra-petch/700.css';
 import '../styles/global.css';
 import { studio } from '../data/nebula-studio';
 import Starfield from '../components/Starfield.astro';
+import { abs, ogImage, person } from '../lib/seo';
 
 interface Props {
   title?: string;
@@ -19,6 +20,20 @@ const { title, description } = Astro.props;
 const pageTitle = title ? `${title} · ${studio.name}` : `${studio.name} — ${studio.tagline}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const year = new Date().getFullYear();
+const shareImage = abs(ogImage('nebula-studio'));
+const appLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: studio.name,
+  url: studio.appUrl,
+  description,
+  applicationCategory: 'MultimediaApplication',
+  operatingSystem: 'Web',
+  image: abs('/nebula-studio/apple-touch-icon.png'),
+  privacyPolicy: abs(studio.privacy),
+  termsOfService: abs(studio.terms),
+  creator: { '@type': 'Person', name: person.name, url: person.url },
+};
 ---
 
 <!doctype html>
@@ -32,24 +47,29 @@ const year = new Date().getFullYear();
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/nebula-studio/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/nebula-studio/apple-touch-icon.png" />
-    <meta property="og:image" content="https://nut.in.th/nebula-studio/apple-touch-icon.png" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={studio.name} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${studio.name} — ${studio.tagline}`} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={shareImage} />
+    <script type="application/ld+json" set:html={JSON.stringify(appLd)} />
   </head>
   <body>
     <Starfield />
     <header class="bar-wrap">
       <div class="container bar">
         <a class="name" href={studio.home}>
-          <svg width="24" height="24" viewBox="0 0 512 512" aria-hidden="true">
-            <rect width="512" height="512" rx="112" fill="#111214"></rect>
-            <circle cx="256" cy="256" r="164" fill="#5cc6d2"></circle>
-            <circle cx="331" cy="181" r="34" fill="#9fe0e7"></circle>
-            <path d="M214 170 L346 256 L214 342 Z" fill="#111214" stroke="#111214" stroke-width="22" stroke-linejoin="round"></path>
-          </svg>
+          <img src="/nebula-studio/icon.svg" width="30" height="30" alt="" />
           {studio.name}
         </a>
         <nav aria-label={studio.name}>

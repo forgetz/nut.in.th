@@ -4,6 +4,7 @@ import PageHeader from '../../../components/PageHeader.astro';
 import Icon from '../../../components/Icon.astro';
 import { langs, useT, localizePath, formatDate, type Lang } from '../../../i18n/ui';
 import { getNotes } from '../../../lib/content';
+import { ogImage, breadcrumbLd, projectLd, articleLd, websiteLd } from '../../../lib/seo';
 
 // Only build the notes pages once there is at least one published note
 export async function getStaticPaths() {
@@ -17,7 +18,7 @@ const t = useT(lang);
 const notes = await getNotes(lang);
 ---
 
-<BaseLayout lang={lang} title={t('notes.title')} description={t('notes.lead')}>
+<BaseLayout lang={lang} title={t('notes.title')} description={t('notes.lead')} image={ogImage(`${lang}/notes`)} jsonLd={breadcrumbLd([{ name: 'Nebula', path: `/${lang}/` }, { name: t('notes.title'), path: `/${lang}/notes/` }])}>
   <PageHeader title={t('notes.title')} lead={t('notes.lead')} count={notes.length} kicker={'Log'} scene="comet" />
   <section class="page">
     <div class="container">

@@ -5,6 +5,7 @@ import { Image } from 'astro:assets';
 import Icon from '../../components/Icon.astro';
 import { langs, useT, type Lang } from '../../i18n/ui';
 import { subSites } from '../../data/sites';
+import { ogImage, breadcrumbLd, projectLd, articleLd, websiteLd } from '../../lib/seo';
 
 export function getStaticPaths() {
   return langs.map((lang) => ({ params: { lang } }));
@@ -25,7 +26,7 @@ const clips: Record<string, string> = Object.fromEntries(
 );
 ---
 
-<BaseLayout lang={lang} title={t('sites.title')} description={t('sites.lead')}>
+<BaseLayout lang={lang} title={t('sites.title')} description={`${t('sites.lead')}: ${subSites.map((s) => s.name).join(', ')}`} image={ogImage(`${lang}/sites`)} jsonLd={breadcrumbLd([{ name: 'Nebula', path: `/${lang}/` }, { name: t('sites.title'), path: `/${lang}/sites/` }])}>
   <PageHeader title={t('sites.title')} lead={t('sites.lead')} count={subSites.length} kicker={'*.nut.in.th'} scene="saturn" />
   <section class="page">
     <div class="container">

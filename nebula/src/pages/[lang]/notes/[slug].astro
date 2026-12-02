@@ -5,6 +5,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Icon from '../../../components/Icon.astro';
 import { langs, useT, localizePath, formatDate, type Lang } from '../../../i18n/ui';
 import { getNotes, type Note } from '../../../lib/content';
+import { ogImage, breadcrumbLd, projectLd, articleLd, websiteLd } from '../../../lib/seo';
 
 export async function getStaticPaths() {
   const paths = [];
@@ -21,7 +22,19 @@ const { Content } = await render(note);
 const d = note.data;
 ---
 
-<BaseLayout lang={lang} title={d.title} description={d.summary}>
+<BaseLayout
+  lang={lang}
+  title={d.title}
+  description={d.summary}
+  type="article"
+  published={d.date}
+  tags={d.tags}
+  image={ogImage(`${lang}/notes/${note.slug}`)}
+  jsonLd={[
+    articleLd({ headline: d.title, description: d.summary, published: d.date, path: `/${lang}/notes/${note.slug}/`, image: ogImage(`${lang}/notes/${note.slug}`), lang, tags: d.tags }),
+    breadcrumbLd([{ name: 'Nebula', path: `/${lang}/` }, { name: t('notes.title'), path: `/${lang}/notes/` }, { name: d.title, path: `/${lang}/notes/${note.slug}/` }]),
+  ]}
+>
   <article class="page">
     <div class="container">
       <a class="back" href={localizePath(lang, '/notes/')}>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="core" cx="50%" cy="50%" r="50%">
+      <stop offset="0.2" stop-color="#0b2a31"/>
+      <stop offset="0.75" stop-color="#145a66"/>
+      <stop offset="1" stop-color="#3fb6c6"/>
+    </radialGradient>
+    <linearGradient id="warm" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0.45" stop-color="#f2a65a" stop-opacity="0"/>
+      <stop offset="1" stop-color="#f2a65a" stop-opacity="0.75"/>
+    </linearGradient>
+    <filter id="rim" filterUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+      <feGaussianBlur stdDeviation="10" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="512" height="512" fill="#05060a"/>
+  <circle cx="256" cy="256" r="176" fill="url(#core)"/>
+  <circle cx="256" cy="256" r="176" fill="url(#warm)"/>
+  <g filter="url(#rim)"><circle cx="256" cy="256" r="176" fill="none" stroke="#c9f6fb" stroke-width="10"/></g>
+  <path d="M192 146 L380 256 L192 366 Z" fill="#05060a" stroke="#05060a" stroke-width="24" stroke-linejoin="round"/>
+</svg>

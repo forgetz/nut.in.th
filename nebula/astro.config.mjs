@@ -12,7 +12,8 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
-      filter: (page) => page !== 'https://nut.in.th/',
+      // Leave out the language-picker root, 404 and generated share images
+      filter: (page) => page !== 'https://nut.in.th/' && !page.includes('/og/') && !page.endsWith('/404/'),
       i18n: {
         defaultLocale: 'th',
         locales: { th: 'th-TH', en: 'en-US' },

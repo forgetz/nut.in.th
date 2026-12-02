@@ -4,6 +4,7 @@ import PageHeader from '../../../components/PageHeader.astro';
 import ProjectList from '../../../components/ProjectList.astro';
 import { langs, useT, type Lang } from '../../../i18n/ui';
 import { getProjects } from '../../../lib/content';
+import { ogImage, breadcrumbLd, projectLd, articleLd, websiteLd } from '../../../lib/seo';
 
 export function getStaticPaths() {
   return langs.map((lang) => ({ params: { lang } }));
@@ -21,7 +22,7 @@ const kinds = Object.entries(
 ).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
 ---
 
-<BaseLayout lang={lang} title={t('work.allTitle')}>
+<BaseLayout lang={lang} title={t('work.allTitle')} description={`${t('work.allLead')} · ${projects.length}`} image={ogImage(`${lang}/work`)} jsonLd={breadcrumbLd([{ name: 'Nebula', path: `/${lang}/` }, { name: t('work.allTitle'), path: `/${lang}/work/` }])}>
   <PageHeader title={t('work.allTitle')} lead={t('work.allLead')} count={projects.length} kicker={'Archive'} scene="blackhole" />
   <section class="page">
     <div class="container">

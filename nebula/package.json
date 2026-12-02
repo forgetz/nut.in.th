@@ -14,12 +14,15 @@
     "gallery:add": "node scripts/comfy/comfy-pull.mjs add"
   },
   "dependencies": {
+    "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.5",
     "@fontsource/chakra-petch": "^5.3.0",
     "@fontsource/ibm-plex-mono": "^5.3.0",
     "@fontsource/ibm-plex-sans": "^5.3.0",
     "@fontsource/ibm-plex-sans-thai": "^5.3.0",
-    "astro": "^7.4.12"
+    "@resvg/resvg-js": "^2.6.2",
+    "astro": "^7.4.12",
+    "satori": "^0.64.3"
   },
   "devDependencies": {
     "basic-ftp": "^6.2.6"

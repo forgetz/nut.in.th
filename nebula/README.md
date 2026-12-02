@@ -102,3 +102,13 @@ Generated images and clips were made with ComfyUI (Qwen Image 2.1 and MiniMax H3
 `.github/workflows/deploy.yml` builds and uploads on every push to master that touches `nebula/`. Add these repository secrets first:
 `FTP_HOST`, `FTP_PORT`, `FTP_USER`, `FTP_PASS`, `FTP_DIR` (and optionally `FTP_SECURE`). Without them the job only builds.
 You can also run it by hand from the Actions tab (Run workflow).
+
+## Social sharing and SEO
+
+- Every page gets its own 1200×630 share image, generated at build time by `src/pages/og/[...slug].ts`
+  (layout in `src/lib/og.ts`, satori + resvg, Thai uses the site's own fonts). URLs: `/og/<lang>/<page>.jpg`
+- `BaseLayout` props: `image`, `imageAlt`, `type="article"`, `published`, `tags`, `jsonLd`, `noindex`
+- JSON-LD (schema.org) helpers in `src/lib/seo.ts`: WebSite + Person (home), CreativeWork (projects),
+  BlogPosting (notes), BreadcrumbList (sub pages), WebApplication (NebulaStudio)
+- RSS: `/th/notes/rss.xml`, `/en/notes/rss.xml`; sitemap: `/sitemap-index.xml`
+- To check how a link looks when shared: Facebook Sharing Debugger, LinkedIn Post Inspector, or opengraph.xyz

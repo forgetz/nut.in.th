@@ -7,7 +7,7 @@ const found = import.meta.glob<{ default: ImageMetadata }>('../assets/404.{png,j
 const art = Object.values(found)[0]?.default;
 ---
 
-<BaseLayout lang="en" title="Page not found" noAlternates>
+<BaseLayout lang="en" title="Page not found" noAlternates noindex>
   <section class="nf">
     <div class="container grid">
       <div>
