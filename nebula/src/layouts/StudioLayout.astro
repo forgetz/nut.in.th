@@ -26,7 +26,9 @@ const year = new Date().getFullYear();
     <meta name="description" content={description} />
     <meta name="application-name" content={studio.name} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/nebula-studio/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/nebula-studio/apple-touch-icon.png" />
+    <meta property="og:image" content="https://nut.in.th/nebula-studio/apple-touch-icon.png" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={studio.name} />
     <meta property="og:title" content={pageTitle} />
@@ -37,9 +39,11 @@ const year = new Date().getFullYear();
     <header class="bar-wrap">
       <div class="container bar">
         <a class="name" href={studio.home}>
-          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
-            <rect x="1" y="1" width="18" height="18" rx="5" fill="currentColor"></rect>
-            <path d="M8 6.5v7l5.5-3.5z" fill="var(--page)"></path>
+          <svg width="24" height="24" viewBox="0 0 512 512" aria-hidden="true">
+            <rect width="512" height="512" rx="112" fill="#111214"></rect>
+            <circle cx="256" cy="256" r="164" fill="#5cc6d2"></circle>
+            <circle cx="331" cy="181" r="34" fill="#9fe0e7"></circle>
+            <path d="M214 170 L346 256 L214 342 Z" fill="#111214" stroke="#111214" stroke-width="22" stroke-linejoin="round"></path>
           </svg>
           {studio.name}
         </a>
