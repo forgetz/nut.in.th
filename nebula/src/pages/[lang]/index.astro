@@ -75,23 +75,13 @@ const aboutArt = Object.values(
       <div class="body">
         <p>{t('contact.body')}</p>
         <div class="contact-actions">
-          <a class="btn btn-primary" href={`mailto:${site.email}`}>
-            <Icon name="mail" />
-            {t('contact.email')}
+          <a class="btn btn-primary" href={site.github} rel="me noopener" target="_blank">
+            <Icon name="github" />
+            {t('contact.github')}
           </a>
-          <span class="mono muted email">{site.email}</span>
+          <span class="mono muted email">{site.github.replace(/^https?:\/\//, '')}</span>
         </div>
         <ul class="links" role="list">
-          {
-            site.github && (
-              <li>
-                <a href={site.github} rel="me noopener" target="_blank">
-                  <Icon name="github" size={16} />
-                  GitHub
-                </a>
-              </li>
-            )
-          }
           {
             site.linkedin && (
               <li>

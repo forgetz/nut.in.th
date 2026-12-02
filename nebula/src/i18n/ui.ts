@@ -10,7 +10,7 @@ export const site = {
   brand: 'Nebula',
   owner: 'Nut', // PLACEHOLDER: your name as it should appear
   email: 'hello@nut.in.th', // PLACEHOLDER: public contact address
-  github: 'https://github.com/forgetz', // PLACEHOLDER
+  github: 'https://github.com/forgetz',
   linkedin: '', // PLACEHOLDER: leave empty to hide
   // Credit for the hero photo (src/assets/hero-nebula.*). Leave empty if it is your own image.
   heroCredit: { th: '', en: '' },
@@ -74,8 +74,8 @@ export const ui = {
     'about.title': 'เกี่ยวกับ',
     'about.body': 'ผมชื่อ Nut ทำงานพัฒนาระบบหลังบ้านของเว็บไซต์มาตั้งแต่ปี 2011 ทั้งเว็บองค์กร เว็บแคมเปญ แอปบน Facebook และระบบของหน่วยงานรัฐ เว็บนี้ตั้งชื่อว่า Nebula เพราะผลงานแต่ละชิ้นก็เหมือนกลุ่มก๊าซที่ค่อยๆ รวมตัวเป็นดาว',
     'contact.title': 'ติดต่อ',
-    'contact.body': 'ถ้ามีโปรเจกต์ที่อยากคุยกัน ส่งอีเมลมาได้เลย ผมตอบภายในไม่กี่วันทำการ',
-    'contact.email': 'ส่งอีเมล',
+    'contact.body': 'โค้ดและโปรเจกต์ส่วนตัวอยู่บน GitHub ทักมาทางนั้นได้เลย',
+    'contact.github': 'ดูบน GitHub',
     'footer.terms': 'ข้อกำหนดการใช้งาน',
     'footer.privacy': 'นโยบายความเป็นส่วนตัว',
     'legal.updated': 'ปรับปรุงล่าสุด',
@@ -138,8 +138,8 @@ export const ui = {
     'about.title': 'About',
     'about.body': "I'm Nut. I have built the back end of websites since 2011: corporate sites, campaign sites, Facebook apps and government systems. The site is called Nebula because each project starts as loose material that slowly pulls into shape.",
     'contact.title': 'Contact',
-    'contact.body': 'If you have a project in mind, send an email. I usually reply within a few working days.',
-    'contact.email': 'Send email',
+    'contact.body': 'Code and side projects live on GitHub. That is the best place to reach me.',
+    'contact.github': 'Open GitHub',
     'footer.terms': 'Terms of service',
     'footer.privacy': 'Privacy policy',
     'legal.updated': 'Last updated',

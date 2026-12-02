@@ -1,10 +1,8 @@
 ---
 title: Privacy policy
 summary: How nut.in.th and its apps (NebulaStudio, Lunax Gold, Hyperion, 24fps, Polaris) handle your data, including Google user data, under Thailand's PDPA
-updated: 2026-12-01
+updated: 2026-12-02
 ---
-
-<!-- CONFIRM every line marked CONFIRM against how the apps really work before retrying Google verification. -->
 
 ## Who this policy covers
 
@@ -20,7 +18,7 @@ The apps are private tools. Only Google accounts that the owner has added can si
 
 ## Data controller
 
-The owner of nut.in.th is the data controller. Contact: [hello@nut.in.th](mailto:hello@nut.in.th) <!-- CONFIRM: contact address -->
+The owner of nut.in.th is the data controller. Contact: [hello@nut.in.th](mailto:hello@nut.in.th)
 
 ## The website nut.in.th
 
@@ -44,10 +42,13 @@ They are used only to sign you in, check that your account is on the app's allow
 
 NebulaStudio additionally requests access to YouTube, so that it can publish the Shorts you create to your own channel:
 
-- **YouTube upload** (`https://www.googleapis.com/auth/youtube.upload`): permission to upload videos to the YouTube channel you choose. Used only to upload the Shorts you prepare in NebulaStudio, when you publish or schedule them
-- **YouTube account** (`https://www.googleapis.com/auth/youtube.readonly`): your channel name, your playlists, and the status of videos uploaded through NebulaStudio. Used to let you choose the channel and playlist, and to show whether each upload is processing, published or failed <!-- CONFIRM: if the app requests the full "youtube" scope instead, change this line and say exactly what it manages -->
+- **Upload videos** (`https://www.googleapis.com/auth/youtube.upload`): permission to upload videos to the YouTube channel you choose. Used only to upload the Shorts you prepare in NebulaStudio, when you publish or schedule them
+- **Manage your YouTube account** (`https://www.googleapis.com/auth/youtube`): your channel, playlists and the videos uploaded through NebulaStudio. Used to let you choose the channel and playlist, set titles, descriptions, thumbnails and privacy, and show whether each upload is processing, published or failed
+- **YouTube over a secure connection** (`https://www.googleapis.com/auth/youtube.force-ssl`): video details and captions of your videos, and the ability to delete a video. Used to update details and captions of Shorts made in NebulaStudio. NebulaStudio deletes a video only when you ask it to
+- **YouTube third-party links** (`https://www.googleapis.com/auth/youtube.third-party-link.creator`): the links between your YouTube channel and other services. Used to connect your channel to NebulaStudio
+- **Download your videos** (`https://www.googleapis.com/auth/youtube.download`): copies of videos on your own channel. Used to download a Short you already published so you can re-edit or keep a copy of it in NebulaStudio
 
-NebulaStudio never uploads anything unless you ask it to, and it does not access your Gmail, Google Drive, contacts or any other Google service.
+NebulaStudio never uploads, changes or deletes anything unless you ask it to, it only works with your own channel, and it does not access your Gmail, Google Drive, contacts or any other Google service.
 
 NebulaStudio uses YouTube API Services. By using NebulaStudio you agree to be bound by the [YouTube Terms of Service](https://www.youtube.com/t/terms). Google's use of your data is described in the [Google Privacy Policy](https://policies.google.com/privacy).
 
@@ -64,15 +65,15 @@ The use and transfer of information received from Google APIs by NebulaStudio, L
 
 ## Storage and security
 
-- Sign-in sessions are kept in a secure cookie and last up to 7 days <!-- CONFIRM: session length per app -->
-- NebulaStudio stores its OAuth access and refresh tokens on its server so that scheduled uploads can run while you are away. They are used only to call Google APIs for your own account <!-- CONFIRM: where tokens are stored and whether they are encrypted at rest -->
-- NebulaStudio keeps videos and their titles, descriptions and schedules until they are uploaded, then for up to 30 days so you can see the history <!-- CONFIRM: real retention period -->
+- In every app, a sign-in session is kept in a secure cookie and lasts 7 days, after which you sign in again
+- NebulaStudio stores its OAuth access and refresh tokens in a configuration (.env) file on its server, which only the owner can read, so that scheduled uploads can run while you are away. They are used only to call Google APIs for your own account and are never sent anywhere except Google
+- NebulaStudio keeps videos and their titles, descriptions and schedules until they are uploaded, then for 6 months after upload so you can see the history, after which they are deleted
 - All connections use HTTPS, and only the owner has administrative access to the servers
 
 ## Keeping and deleting your data
 
 - Your data is kept while your account is active in an app
-- To delete it, email [hello@nut.in.th](mailto:hello@nut.in.th). Your profile data, tokens and stored files will be deleted within 30 days <!-- CONFIRM: timing -->
+- To delete it sooner, email [hello@nut.in.th](mailto:hello@nut.in.th). Your profile data, tokens and stored files will be deleted within 7 days of your request
 - You can remove any app's access to your Google account at any time at [myaccount.google.com/permissions](https://myaccount.google.com/permissions)
 - Videos already published to YouTube stay on your channel until you remove them in YouTube
 
