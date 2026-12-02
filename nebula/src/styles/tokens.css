@@ -1,38 +1,50 @@
-/* Design tokens — unslop rules: one ink neutral ramp, three text roles, one accent,
-   4px spacing scale, nested radii, one easing curve. */
+/* Design tokens — cinematic space theme (always dark).
+   Deep space ink, two accents (teal + nebula amber) used for glow and gradients. */
 :root {
-  color-scheme: light dark;
+  color-scheme: dark;
 
-  /* Ink ramp — light */
-  --page: #fafafa;
-  --card: #ffffff;
-  --raised: #f2f3f5;
-  --text: #16171a;
-  --text-2: #50535a;
-  --text-3: #6b6f77;
-  --line: rgb(22 23 26 / 0.08);
-  --line-strong: rgb(22 23 26 / 0.14);
+  /* Space ink */
+  --void: #05060a;
+  --page: #07080d;
+  --card: rgb(18 21 32 / 0.72);
+  --card-solid: #11141e;
+  --raised: rgb(255 255 255 / 0.06);
+  --text: #eef1f6;
+  --text-2: #aab1bf;
+  --text-3: #7d8494;
+  --line: rgb(220 230 255 / 0.1);
+  --line-strong: rgb(220 230 255 / 0.18);
 
-  /* One accent (cool, from the observatory world) */
-  --accent: #0e7490;        /* text/links on light: 5.4:1 on white */
-  --accent-strong: #0b5f75;
-  --on-accent: #ffffff;
+  /* Accents */
+  --accent: #5cc6d2; /* teal */
+  --accent-strong: #8fe3ec;
+  --amber: #f2a65a; /* nebula amber */
+  --violet: #8b7cf6;
+  --on-accent: #04121a;
 
-  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.05);
-  --shadow-md: 0 8px 24px rgb(0 0 0 / 0.06);
+  /* Glow + gradients */
+  --glow-teal: 0 0 0 1px rgb(92 198 210 / 0.35), 0 0 24px rgb(92 198 210 / 0.35), 0 0 64px rgb(92 198 210 / 0.15);
+  --glow-amber: 0 0 0 1px rgb(242 166 90 / 0.35), 0 0 24px rgb(242 166 90 / 0.3), 0 0 64px rgb(242 166 90 / 0.12);
+  --grad-accent: linear-gradient(100deg, #8fe3ec 0%, #5cc6d2 35%, #f2a65a 100%);
+  --grad-heading: linear-gradient(180deg, #ffffff 0%, #dff6fa 55%, #9fdfe7 100%);
+
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-md: 0 18px 50px rgb(0 0 0 / 0.45);
 
   /* Type */
+  --font-display: 'Chakra Petch', 'IBM Plex Sans Thai', system-ui, sans-serif;
   --font-sans: 'IBM Plex Sans', 'IBM Plex Sans Thai', system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
 
-  --fs-12: 0.75rem;   /* 12/16 */
-  --fs-13: 0.8125rem; /* 13/20 */
-  --fs-15: 0.9375rem; /* 15/22 */
+  --fs-12: 0.75rem;
+  --fs-13: 0.8125rem;
+  --fs-15: 0.9375rem;
   --fs-16: 1rem;
   --fs-18: 1.125rem;
   --fs-20: 1.25rem;
-  --fs-32: 2rem;
-  --fs-hero: clamp(2.375rem, 1.2rem + 4.4vw, 4.25rem); /* 38 -> 68 */
+  --fs-32: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem);
+  --fs-hero: clamp(2.75rem, 1.2rem + 6vw, 6rem);
+  --fs-page: clamp(2.5rem, 1.4rem + 4vw, 4.5rem);
 
   /* Spacing — 4px grid */
   --s-1: 4px;
@@ -50,35 +62,16 @@
   --s-32: 128px;
 
   --gutter: clamp(16px, 4vw, 32px);
-  --content: 1120px;
-  --prose: 680px;
+  --content: 1180px;
+  --prose: 700px;
 
   /* Radii */
   --r-tag: 6px;
-  --r-control: 8px;
-  --r-card: 14px;
+  --r-control: 10px;
+  --r-card: 18px;
 
   /* Motion */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --t-fast: 150ms;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --page: #111214;
-    --card: #17181b;
-    --raised: #202125;
-    --text: #ecedee;
-    --text-2: #a4a7ae;
-    --text-3: #868a92;
-    --line: rgb(236 237 238 / 0.08);
-    --line-strong: rgb(236 237 238 / 0.14);
-
-    --accent: #5cc6d2;
-    --accent-strong: #7fd4dd;
-    --on-accent: #0b1214;
-
-    --shadow-sm: none;
-    --shadow-md: none;
-  }
+  --t-fast: 180ms;
+  --t-slow: 900ms;
 }

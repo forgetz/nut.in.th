@@ -1,0 +1,97 @@
+---
+// Full-bleed space backdrop: an optimized still plus an optional looping clip that only loads and plays while
+// on screen. Reduced-motion and data-saver visitors keep the still. Fades into the page at top and bottom.
+// Scenes live in src/assets/space/<name>.(jpg|png|webp) with an optional <name>.mp4 next to them.
+import { getImage } from 'astro:assets';
+
+interface Props {
+  scene: string;
+  /** Where the subject sits, e.g. "70% 50%" */
+  position?: string;
+  /** Overall darkness of the scrim (0–1) */
+  dim?: number;
+}
+const { scene, position = '50% 50%', dim = 0.55 } = Astro.props;
+
+const stills = import.meta.glob<{ default: ImageMetadata }>('../assets/space/*.{jpg,jpeg,png,webp}', { eager: true });
+const clips = import.meta.glob<string>('../assets/space/*.mp4', { eager: true, query: '?url', import: 'default' });
+const still = Object.entries(stills).find(([f]) => f.split('/').pop()!.replace(/\.[^.]+$/, '') === scene)?.[1].default;
+const clip = clips[`../assets/space/${scene}.mp4`];
+const poster = still ? await getImage({ src: still, width: 1920, format: 'webp', quality: 72 }) : null;
+const small = still ? await getImage({ src: still, width: 960, format: 'webp', quality: 70 }) : null;
+---
+
+<div class="backdrop" aria-hidden="true" style={`--pos:${position};--dim:${dim}`}>
+  {
+    poster && (
+      <img
+        class="still"
+        src={poster.src}
+        srcset={`${small!.src} 960w, ${poster.src} 1920w`}
+        sizes="100vw"
+        alt=""
+        loading="lazy"
+        decoding="async"
+      />
+    )
+  }
+  {clip && <video class="clip" data-src={clip} muted loop playsinline preload="none" tabindex="-1" />}
+</div>
+
+<script>
+  // Play each backdrop clip only while it is visible; load the file the first time it is needed
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+  if (!reduce && !saveData && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          const v = e.target as HTMLVideoElement;
+          if (e.isIntersecting) {
+            if (!v.src && v.dataset.src) v.src = v.dataset.src;
+            v.play().then(() => v.classList.add('is-on')).catch(() => {});
+          } else {
+            v.pause();
+          }
+        }
+      },
+      { rootMargin: '120px 0px' },
+    );
+    document.querySelectorAll<HTMLVideoElement>('.backdrop video.clip').forEach((v) => io.observe(v));
+  }
+</script>
+
+<style>
+  .backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .still,
+  .clip {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--pos);
+  }
+  .clip {
+    opacity: 0;
+    transition: opacity 1200ms var(--ease);
+  }
+  .clip.is-on {
+    opacity: 1;
+  }
+  /* Fade into the starfield at the edges and keep text readable */
+  .backdrop::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, var(--void) 0%, transparent 22%, transparent 70%, var(--void) 100%),
+      linear-gradient(90deg, rgb(5 6 10 / var(--dim)) 0%, rgb(5 6 10 / calc(var(--dim) * 0.4)) 55%, transparent 100%);
+  }
+</style>

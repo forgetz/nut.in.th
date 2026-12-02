@@ -9,11 +9,18 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  /* Deep space behind the starfield canvas: a faint nebula wash in two corners */
+  background:
+    radial-gradient(1200px 700px at 85% -10%, rgb(92 198 210 / 0.1), transparent 60%),
+    radial-gradient(900px 600px at -10% 40%, rgb(139 124 246 / 0.08), transparent 60%),
+    radial-gradient(900px 700px at 100% 100%, rgb(242 166 90 / 0.07), transparent 60%),
+    var(--void);
+  background-attachment: fixed;
 }
 
 body {
   margin: 0;
-  background: var(--page);
+  background: transparent;
   color: var(--text);
   font-family: var(--font-sans);
   font-size: var(--fs-16);
@@ -24,10 +31,12 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  overflow-x: clip;
 }
 
 main {
   flex: 1;
+  position: relative;
 }
 
 h1,
@@ -35,8 +44,10 @@ h2,
 h3,
 h4 {
   margin: 0;
-  font-weight: 500;
-  line-height: 1.2;
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: 0.005em;
   text-wrap: balance;
 }
 
@@ -64,12 +75,12 @@ a:hover {
 
 :focus-visible {
   outline: 2px solid var(--accent);
-  outline-offset: 2px;
-  border-radius: 4px;
+  outline-offset: 3px;
+  border-radius: 6px;
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--accent) 30%, transparent);
+  background: rgb(92 198 210 / 0.35);
 }
 
 .container {
@@ -104,29 +115,57 @@ a:hover {
   border: 0;
 }
 
-/* Buttons — share the control radius */
+/* Gradient headline text with a faint glow */
+.glow-text {
+  background: var(--grad-heading);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 24px rgb(92 198 210 / 0.25));
+}
+
+.accent-text {
+  background: var(--grad-accent);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.kicker {
+  font-family: var(--font-mono);
+  font-size: var(--fs-12);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* Buttons */
 .btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: var(--s-2);
-  height: 44px;
-  padding-inline: var(--s-5);
-  border-radius: var(--r-control);
+  height: 46px;
+  padding-inline: var(--s-6);
+  border-radius: 999px;
   border: 1px solid transparent;
   font: inherit;
+  font-family: var(--font-display);
   font-size: var(--fs-15);
-  font-weight: 500;
+  font-weight: 600;
+  letter-spacing: 0.02em;
   text-decoration: none;
   cursor: pointer;
   transition:
     background-color var(--t-fast) var(--ease),
     border-color var(--t-fast) var(--ease),
     color var(--t-fast) var(--ease),
+    box-shadow var(--t-fast) var(--ease),
     transform var(--t-fast) var(--ease);
 }
 
 .btn:active {
-  transform: scale(0.98);
+  transform: scale(0.97);
 }
 
 .btn svg {
@@ -136,36 +175,66 @@ a:hover {
 }
 
 .btn-primary {
-  background: var(--accent);
+  background: linear-gradient(100deg, #8fe3ec, #5cc6d2 45%, #f2a65a);
   color: var(--on-accent);
+  box-shadow: 0 0 24px rgb(92 198 210 / 0.35);
 }
 
 .btn-primary:hover {
-  background: var(--accent-strong);
+  box-shadow: var(--glow-teal), 0 0 40px rgb(242 166 90 / 0.25);
+  transform: translateY(-1px);
 }
 
-.btn-quiet {
+.btn-quiet,
+.btn-ghost {
   border-color: var(--line-strong);
+  background: rgb(255 255 255 / 0.04);
   color: var(--text);
+  backdrop-filter: blur(6px);
 }
 
-.btn-quiet:hover {
-  background: var(--raised);
+.btn-quiet:hover,
+.btn-ghost:hover {
+  border-color: rgb(92 198 210 / 0.6);
+  box-shadow: var(--glow-teal);
 }
 
 .btn-sm {
-  height: 34px;
-  padding-inline: var(--s-3);
+  height: 36px;
+  padding-inline: var(--s-4);
   font-size: var(--fs-13);
+}
+
+/* Glass card with a glow on hover */
+.glass {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  backdrop-filter: blur(10px);
+  transition: border-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
+}
+
+.glass:hover {
+  border-color: rgb(92 198 210 / 0.45);
+  box-shadow: var(--glow-teal);
+  transform: translateY(-3px);
 }
 
 /* Section scaffolding */
 .section {
+  position: relative;
   padding-block: clamp(var(--s-16), 10vw, var(--s-32));
 }
 
-.section + .section {
-  border-top: 1px solid var(--line);
+.section + .section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(1180px, 90%);
+  height: 1px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent, rgb(92 198 210 / 0.45), rgb(242 166 90 / 0.35), transparent);
 }
 
 .section-head {
@@ -173,26 +242,40 @@ a:hover {
   align-items: baseline;
   justify-content: space-between;
   gap: var(--s-4);
-  margin-bottom: var(--s-8);
+  margin-bottom: var(--s-10);
 }
 
 .section-title {
   font-size: var(--fs-32);
-  letter-spacing: -0.01em;
 }
 
-/* One page-load entrance: short fade + rise, small stagger */
+/* Page-load entrance */
 @media (prefers-reduced-motion: no-preference) {
   .enter {
-    animation: enter 420ms var(--ease) both;
-    animation-delay: calc(var(--i, 0) * 50ms);
+    animation: enter 700ms var(--ease) both;
+    animation-delay: calc(var(--i, 0) * 70ms);
   }
 
   @keyframes enter {
     from {
       opacity: 0;
-      transform: translateY(8px);
+      transform: translateY(14px);
+      filter: blur(4px);
     }
+  }
+
+  /* Scroll reveal: added by the script in BaseLayout */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+      opacity var(--t-slow) var(--ease),
+      transform var(--t-slow) var(--ease);
+  }
+
+  .reveal.is-in {
+    opacity: 1;
+    transform: none;
   }
 }
 
@@ -207,5 +290,5 @@ a:hover {
 
 /* Anchor targets clear the sticky header */
 [id] {
-  scroll-margin-top: 76px;
+  scroll-margin-top: 84px;
 }

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHeader from '../../../components/PageHeader.astro';
 import Icon from '../../../components/Icon.astro';
 import { langs, useT, localizePath, formatDate, type Lang } from '../../../i18n/ui';
 import { getNotes } from '../../../lib/content';
@@ -17,12 +18,9 @@ const notes = await getNotes(lang);
 ---
 
 <BaseLayout lang={lang} title={t('notes.title')} description={t('notes.lead')}>
+  <PageHeader title={t('notes.title')} lead={t('notes.lead')} count={notes.length} kicker={'Log'} scene="comet" />
   <section class="page">
     <div class="container">
-      <header class="page-head">
-        <h1 class="enter">{t('notes.title')}</h1>
-        <p class="secondary enter" style="--i:1">{t('notes.lead')}</p>
-      </header>
       <ol class="notes" role="list">
         {
           notes.map((n, i) => (
@@ -50,7 +48,7 @@ const notes = await getNotes(lang);
 
 <style>
   .page {
-    padding-block: var(--s-16) var(--s-24);
+    padding-block: var(--s-8) var(--s-24);
   }
   .page-head {
     margin-bottom: var(--s-12);

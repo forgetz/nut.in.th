@@ -4,10 +4,14 @@ import '@fontsource/ibm-plex-sans/500.css';
 import '@fontsource/ibm-plex-sans-thai/400.css';
 import '@fontsource/ibm-plex-sans-thai/500.css';
 import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/chakra-petch/500.css';
+import '@fontsource/chakra-petch/600.css';
+import '@fontsource/chakra-petch/700.css';
 import '../styles/global.css';
 
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import Starfield from '../components/Starfield.astro';
 import { useT, langs, switchLangPath, type Lang } from '../i18n/ui';
 
 interface Props {
@@ -42,8 +46,7 @@ const ogLocale = lang === 'th' ? 'th_TH' : 'en_US';
     }
     {!noAlternates && <link rel="alternate" hreflang="x-default" href={new URL(switchLangPath(Astro.url.pathname, 'th'), Astro.site)} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#111214" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#05060a" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Nebula" />
     <meta property="og:title" content={pageTitle} />
@@ -59,10 +62,31 @@ const ogLocale = lang === 'th' ? 'th_TH' : 'en_US';
     <slot name="head" />
   </head>
   <body>
+    <Starfield />
     <Header lang={lang} />
     <main id="main">
       <slot />
     </main>
     <Footer lang={lang} />
+    <script>
+      // Scroll reveal: elements with .reveal fade and rise in once as they enter the viewport
+      const els = document.querySelectorAll<HTMLElement>('.reveal');
+      if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        els.forEach((el) => el.classList.add('is-in'));
+      } else {
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) {
+              if (e.isIntersecting) {
+                e.target.classList.add('is-in');
+                io.unobserve(e.target);
+              }
+            }
+          },
+          { rootMargin: '0px 0px -8% 0px' },
+        );
+        els.forEach((el) => io.observe(el));
+      }
+    </script>
   </body>
 </html>

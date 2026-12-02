@@ -4,8 +4,12 @@
 import '@fontsource/ibm-plex-sans/400.css';
 import '@fontsource/ibm-plex-sans/500.css';
 import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-sans-thai/400.css';
+import '@fontsource/chakra-petch/600.css';
+import '@fontsource/chakra-petch/700.css';
 import '../styles/global.css';
 import { studio } from '../data/nebula-studio';
+import Starfield from '../components/Starfield.astro';
 
 interface Props {
   title?: string;
@@ -36,6 +40,7 @@ const year = new Date().getFullYear();
     <meta property="og:url" content={canonical} />
   </head>
   <body>
+    <Starfield />
     <header class="bar-wrap">
       <div class="container bar">
         <a class="name" href={studio.home}>
@@ -78,7 +83,13 @@ const year = new Date().getFullYear();
 
 <style>
   .bar-wrap {
-    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: linear-gradient(180deg, rgb(5 6 10 / 0.7), rgb(5 6 10 / 0.35));
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgb(220 230 255 / 0.08);
   }
   .bar {
     display: flex;
@@ -91,8 +102,10 @@ const year = new Date().getFullYear();
     display: inline-flex;
     align-items: center;
     gap: var(--s-2);
+    font-family: var(--font-display);
     font-size: var(--fs-18);
-    font-weight: 500;
+    font-weight: 700;
+    letter-spacing: 0.04em;
     text-decoration: none;
   }
   .bar nav {

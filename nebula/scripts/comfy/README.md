@@ -19,7 +19,8 @@ node scripts/comfy/comfy-video.mjs scripts/comfy/examples/videos.json out .
 ```
 
 Each job: `name`, `image` (first frame), `prompt` (refer to the image as `<Picture 1>`), `width`, `height`
-(multiples of 32, match the image's aspect), `seconds` (5), `seed`, optional `crf` (26).
+(multiples of 32, match the image's aspect), `seconds` (5), `seed`, optional `crf` (26), optional `loop: true`
+(uses the image as first and last frame so the clip loops seamlessly).
 Uses the 8-step turbo LoRA. Output: `out/<name>.mp4` (with audio) and `out/<name>-silent.mp4`.
 About 2–6 minutes per 5-second clip on an RTX 5060 Ti.
 

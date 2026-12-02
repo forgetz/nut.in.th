@@ -1,0 +1,63 @@
+---
+// Cinematic page header: big gradient title over a looping space backdrop.
+import SpaceBackdrop from './SpaceBackdrop.astro';
+
+interface Props {
+  title: string;
+  lead?: string;
+  kicker?: string;
+  count?: number;
+  scene: string;
+  position?: string;
+}
+const { title, lead, kicker, count, scene, position } = Astro.props;
+---
+
+<header class="page-header">
+  <SpaceBackdrop scene={scene} position={position} dim={0.6} />
+  <div class="container inner">
+    {kicker && <p class="kicker enter">{kicker}</p>}
+    <h1 class="glow-text enter" style="--i:1">{title}</h1>
+    {
+      lead && (
+        <p class="lead enter" style="--i:2">
+          {lead}
+          {typeof count === 'number' && <span class="mono count"> · {count}</span>}
+        </p>
+      )
+    }
+    <slot />
+  </div>
+</header>
+
+<style>
+  .page-header {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: flex-end;
+    min-height: clamp(360px, 58vh, 560px);
+    margin-top: -72px; /* slide under the glass header */
+    padding-top: 72px;
+  }
+  .inner {
+    padding-block: var(--s-16) var(--s-12);
+  }
+  .kicker {
+    margin-bottom: var(--s-4);
+  }
+  h1 {
+    font-size: var(--fs-page);
+    line-height: 1.05;
+    max-width: 16ch;
+  }
+  .lead {
+    margin-top: var(--s-5);
+    max-width: 56ch;
+    font-size: var(--fs-18);
+    color: var(--text-2);
+  }
+  .count {
+    color: var(--accent);
+  }
+</style>

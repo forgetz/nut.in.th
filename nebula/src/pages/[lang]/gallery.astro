@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
 import GalleryGrid from '../../components/GalleryGrid.astro';
 import { langs, useT, type Lang } from '../../i18n/ui';
 import { getGallery } from '../../lib/gallery';
@@ -14,14 +15,9 @@ const items = getGallery(lang);
 ---
 
 <BaseLayout lang={lang} title={t('gallery.title')} description={t('gallery.lead')}>
+  <PageHeader title={t('gallery.title')} lead={t('gallery.lead')} count={items.length} kicker={'ComfyUI'} scene="cluster" />
   <section class="page">
     <div class="container">
-      <header class="page-head">
-        <h1 class="enter">{t('gallery.title')}</h1>
-        <p class="secondary enter" style="--i:1">
-          {t('gallery.lead')} <span class="mono muted">· {items.length}</span>
-        </p>
-      </header>
       {items.length ? <GalleryGrid lang={lang} items={items} eager={8} filter /> : <p class="muted empty">{t('gallery.empty')}</p>}
     </div>
   </section>
@@ -29,7 +25,7 @@ const items = getGallery(lang);
 
 <style>
   .page {
-    padding-block: var(--s-16) var(--s-24);
+    padding-block: var(--s-8) var(--s-24);
   }
   .page-head {
     margin-bottom: var(--s-10);

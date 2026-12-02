@@ -1,5 +1,11 @@
 # Gallery order: one file name (without extension) per line. Listed items come first in this order;
 # anything not listed follows, newest first. Delete a line to let that item fall back to the default.
+black-hole
+spiral-galaxy
+saturns-rings
+aurora-from-orbit
+comet
+star-cluster
 balloons-over-cappadocia
 city-above-clouds
 manta-rays

@@ -1,5 +1,5 @@
 // Usage: node comfy-video.mjs videos.json outDir <nebulaDir for sharp>
-// videos.json: [{ name, image (local path), prompt, width, height, seconds, seed, crf }]
+// videos.json: [{ name, image (local path), prompt, width, height, seconds, seed, crf, loop }]
 // Output: outDir/<name>.mp4 (with audio) and outDir/<name>-silent.mp4
 import fs from 'node:fs';
 import path from 'node:path';
@@ -49,7 +49,8 @@ function graph(j, imageName) {
     '6': { class_type: 'LoadImage', inputs: { image: imageName } },
     '7': {
       class_type: 'MiniMaxH3ImageToVideo',
-      inputs: { clip: ['3', 0], vae: ['4', 0], prompt: j.prompt, width: j.width, height: j.height, length: frames, first_frame: ['6', 0] },
+      // loop: the same image as first and last frame gives a clip that loops seamlessly
+      inputs: { clip: ['3', 0], vae: ['4', 0], prompt: j.prompt, width: j.width, height: j.height, length: frames, first_frame: ['6', 0], ...(j.loop ? { last_frame: ['6', 0] } : {}) },
     },
     '8': { class_type: 'RandomNoise', inputs: { noise_seed: j.seed ?? 1 } },
     '9': { class_type: 'KSamplerSelect', inputs: { sampler_name: 'res_multistep' } },

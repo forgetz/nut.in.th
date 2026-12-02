@@ -62,13 +62,17 @@ const { lang, projects } = Astro.props;
     gap: var(--s-6);
     padding: var(--s-4);
     margin-inline: calc(var(--s-4) * -1);
+    border: 1px solid transparent;
     border-radius: var(--r-card);
     text-decoration: none;
-    transition: background-color var(--t-fast) var(--ease);
+    transition: background-color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
   }
 
   .row:hover {
-    background: var(--raised);
+    background: rgb(18 21 32 / 0.7);
+    border-color: rgb(92 198 210 / 0.4);
+    box-shadow: var(--glow-teal);
+    transform: translateX(4px);
   }
 
   .thumb {
@@ -105,8 +109,9 @@ const { lang, projects } = Astro.props;
   }
 
   .title {
+    font-family: var(--font-display);
     font-size: var(--fs-18);
-    font-weight: 500;
+    font-weight: 600;
     line-height: 1.4;
   }
 

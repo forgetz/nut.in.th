@@ -4,6 +4,7 @@
 import StudioLayout from '../../layouts/StudioLayout.astro';
 import { Image } from 'astro:assets';
 import Icon from '../../components/Icon.astro';
+import SpaceBackdrop from '../../components/SpaceBackdrop.astro';
 import { studio, scopes, limitedUse } from '../../data/nebula-studio';
 
 const purpose = 'NebulaStudio helps you prepare YouTube Shorts and publish them to your own YouTube channel';
@@ -22,9 +23,10 @@ const steps = [
 
 <StudioLayout description={`${purpose}. Information about the app, the Google data it uses, and its privacy policy.`}>
   <section class="hero">
+    <SpaceBackdrop scene="galaxy" position="70% 50%" dim={0.7} />
     <div class="container">
       <p class="eyebrow mono muted">{studio.tagline}</p>
-      <h1>{studio.name}</h1>
+      <h1 class="glow-text">{studio.name}</h1>
       <p class="lead">{purpose}</p>
       <div class="actions">
         <a class="btn btn-primary" href={studio.appUrl}>
@@ -136,6 +138,11 @@ const steps = [
 
 <style>
   .hero {
+    position: relative;
+    isolation: isolate;
+    min-height: 72vh;
+    display: flex;
+    align-items: center;
     padding-block: var(--s-20) var(--s-16);
   }
   .eyebrow {
