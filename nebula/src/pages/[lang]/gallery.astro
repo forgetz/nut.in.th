@@ -22,7 +22,7 @@ const items = getGallery(lang);
           {t('gallery.lead')} <span class="mono muted">· {items.length}</span>
         </p>
       </header>
-      {items.length ? <GalleryGrid lang={lang} items={items} eager={8} /> : <p class="muted empty">{t('gallery.empty')}</p>}
+      {items.length ? <GalleryGrid lang={lang} items={items} eager={8} filter /> : <p class="muted empty">{t('gallery.empty')}</p>}
     </div>
   </section>
 </BaseLayout>

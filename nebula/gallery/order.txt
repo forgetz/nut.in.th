@@ -1,0 +1,18 @@
+# Gallery order: one file name (without extension) per line. Listed items come first in this order;
+# anything not listed follows, newest first. Delete a line to let that item fall back to the default.
+balloons-over-cappadocia
+city-above-clouds
+manta-rays
+koi-and-lotus
+art-deco-train
+lighthouse-island
+jungle-temple
+coat-portrait
+glass-and-copper
+floating-market
+lavender-fields
+paper-cranes
+concrete-stairs
+mint-car
+figs-and-pomegranate
+geometric-poster

@@ -85,3 +85,20 @@ The UI follows the [unslop](https://github.com/heydamir/unslop) rules: one ink n
 
 Generated images and clips were made with ComfyUI (Qwen Image 2.1 and MiniMax H3 image-to-video).
 - ComfyUI helper scripts: `scripts/comfy/` (see its README)
+
+## Notes (blog)
+
+- Write `src/content/notes/th/<slug>.md` and `en/<slug>.md` (same slug). Frontmatter: `title`, `summary`, `date`, optional `tags`, `cover`, `coverAlt`, `draft`
+- `draft: true` keeps a post out of the build. Preview drafts locally with `SHOW_DRAFTS=1 npm run dev`
+- The Notes page and its menu link appear automatically once one post is published
+
+## Work page and gallery
+
+- Work page: type filter chips come from each project's `kind`; project pages link to the previous/next project
+- Gallery: `gallery/order.txt` sets the order; the gallery page has an All / Images / Videos filter; swipe left/right in the viewer on phones
+
+## Auto-deploy
+
+`.github/workflows/deploy.yml` builds and uploads on every push to master that touches `nebula/`. Add these repository secrets first:
+`FTP_HOST`, `FTP_PORT`, `FTP_USER`, `FTP_PASS`, `FTP_DIR` (and optionally `FTP_SECURE`). Without them the job only builds.
+You can also run it by hand from the Actions tab (Run workflow).

@@ -9,7 +9,9 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "deploy": "node scripts/deploy.mjs"
+    "deploy": "node scripts/deploy.mjs",
+    "gallery:pull": "node scripts/comfy/comfy-pull.mjs pull",
+    "gallery:add": "node scripts/comfy/comfy-pull.mjs add"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.5",

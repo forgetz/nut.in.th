@@ -1,0 +1,129 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Icon from '../../../components/Icon.astro';
+import { langs, useT, localizePath, formatDate, type Lang } from '../../../i18n/ui';
+import { getNotes, type Note } from '../../../lib/content';
+
+export async function getStaticPaths() {
+  const paths = [];
+  for (const lang of langs) {
+    for (const note of await getNotes(lang)) paths.push({ params: { lang, slug: note.slug }, props: { note } });
+  }
+  return paths;
+}
+
+const lang = Astro.params.lang as Lang;
+const { note } = Astro.props as { note: Note };
+const t = useT(lang);
+const { Content } = await render(note);
+const d = note.data;
+---
+
+<BaseLayout lang={lang} title={d.title} description={d.summary}>
+  <article class="page">
+    <div class="container">
+      <a class="back" href={localizePath(lang, '/notes/')}>
+        <Icon name="arrow-left" size={16} />
+        {t('notes.back')}
+      </a>
+      <header class="head">
+        <time class="mono muted" datetime={d.date.toISOString().slice(0, 10)}>{formatDate(d.date, lang)}</time>
+        <h1>{d.title}</h1>
+        <p class="lead secondary">{d.summary}</p>
+        {d.tags.length > 0 && <p class="tags mono muted">{d.tags.join(' · ')}</p>}
+      </header>
+      {d.cover && <Image class="cover" src={d.cover} alt={d.coverAlt ?? ''} widths={[720, 1120]} sizes="(max-width: 1184px) 100vw, 1120px" format="webp" quality={80} />}
+      <div class="prose">
+        <Content />
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .page {
+    padding-block: var(--s-12) var(--s-24);
+  }
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-2);
+    font-size: var(--fs-15);
+    color: var(--text-2);
+    text-decoration: none;
+  }
+  .back:hover {
+    color: var(--text);
+  }
+  .head {
+    margin-top: var(--s-10);
+    max-width: var(--prose);
+  }
+  time {
+    font-size: var(--fs-13);
+  }
+  h1 {
+    margin-top: var(--s-3);
+    font-size: clamp(2rem, 1.3rem + 2.4vw, 2.75rem);
+    letter-spacing: -0.02em;
+  }
+  .lead {
+    margin-top: var(--s-4);
+    font-size: var(--fs-20);
+    line-height: 1.5;
+  }
+  .tags {
+    margin-top: var(--s-4);
+    font-size: var(--fs-13);
+  }
+  .cover {
+    margin-top: var(--s-10);
+    width: 100%;
+    height: auto;
+    border-radius: var(--r-card);
+    border: 1px solid var(--line);
+  }
+  .prose {
+    max-width: var(--prose);
+    margin-top: var(--s-10);
+    font-size: var(--fs-18);
+    line-height: 1.75;
+    color: var(--text-2);
+  }
+  .prose :global(h2) {
+    margin: var(--s-12) 0 var(--s-4);
+    font-size: var(--fs-20);
+    color: var(--text);
+  }
+  .prose :global(p + p),
+  .prose :global(ul),
+  .prose :global(ol),
+  .prose :global(pre) {
+    margin-top: var(--s-4);
+  }
+  .prose :global(li + li) {
+    margin-top: var(--s-2);
+  }
+  .prose :global(a) {
+    color: var(--accent);
+  }
+  .prose :global(code) {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+  }
+  .prose :global(pre) {
+    padding: var(--s-4);
+    border-radius: var(--r-control);
+    background: var(--raised);
+    overflow-x: auto;
+    font-size: var(--fs-15);
+  }
+  @media (max-width: 720px) {
+    .prose,
+    .lead {
+      font-size: var(--fs-16);
+    }
+  }
+</style>

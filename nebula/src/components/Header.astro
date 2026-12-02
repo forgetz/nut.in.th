@@ -2,6 +2,7 @@
 import Wordmark from './Wordmark.astro';
 import Icon from './Icon.astro';
 import { useT, localizePath, switchLangPath, otherLang, languages, type Lang } from '../i18n/ui';
+import { getNotes } from '../lib/content';
 
 interface Props {
   lang: Lang;
@@ -13,10 +14,12 @@ const t = useT(lang);
 const other = otherLang(lang);
 const switchHref = altPath ?? switchLangPath(Astro.url.pathname, other);
 const path = Astro.url.pathname;
+const hasNotes = (await getNotes(lang)).length > 0;
 
 const links = [
   { href: localizePath(lang, '/work/'), label: t('nav.work'), active: path.startsWith(localizePath(lang, '/work/')) },
   { href: localizePath(lang, '/gallery/'), label: t('nav.gallery'), active: path.startsWith(localizePath(lang, '/gallery/')) },
+  ...(hasNotes ? [{ href: localizePath(lang, '/notes/'), label: t('nav.notes'), active: path.startsWith(localizePath(lang, '/notes/')) }] : []),
   { href: localizePath(lang, '/sites/'), label: t('nav.sites'), active: path.startsWith(localizePath(lang, '/sites/')) },
   { href: localizePath(lang, '/#about'), label: t('nav.about'), active: false },
 ];

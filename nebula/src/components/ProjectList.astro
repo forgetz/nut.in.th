@@ -15,7 +15,7 @@ const { lang, projects } = Astro.props;
 <ol class="log" role="list">
   {
     projects.map((p, i) => (
-      <li class="enter" style={`--i:${Math.min(i, 5)}`}>
+      <li class="enter" style={`--i:${Math.min(i, 5)}`} data-kind={p.data.kind ?? ''}>
         <a class="row" href={localizePath(lang, `/work/${p.slug}/`)}>
           <span class="thumb">
             {p.data.cover ? (

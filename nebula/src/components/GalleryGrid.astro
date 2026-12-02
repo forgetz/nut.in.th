@@ -10,8 +10,11 @@ interface Props {
   items: GalleryItem[];
   /** Eager-load the first N thumbnails */
   eager?: number;
+  /** Show the All / Images / Videos filter (only when there are videos) */
+  filter?: boolean;
 }
-const { lang, items, eager = 0 } = Astro.props;
+const { lang, items, eager = 0, filter = false } = Astro.props;
+const videoCount = items.filter((i) => i.video).length;
 const t = useT(lang);
 
 const withFull = await Promise.all(
@@ -22,10 +25,26 @@ const withFull = await Promise.all(
 );
 ---
 
+{
+  filter && videoCount > 0 && (
+    <div class="gfilter" role="group" aria-label={t('gallery.filterLabel')} hidden>
+      <button type="button" class="chip" data-type="" aria-pressed="true">
+        {t('gallery.filterAll')} <span class="mono">{items.length}</span>
+      </button>
+      <button type="button" class="chip" data-type="image" aria-pressed="false">
+        {t('gallery.filterImages')} <span class="mono">{items.length - videoCount}</span>
+      </button>
+      <button type="button" class="chip" data-type="video" aria-pressed="false">
+        {t('gallery.filterVideos')} <span class="mono">{videoCount}</span>
+      </button>
+    </div>
+  )
+}
+
 <ul class="grid" role="list">
   {
     withFull.map((item, i) => (
-      <li>
+      <li data-type={item.video ? 'video' : 'image'}>
         <a
           class="tile"
           href={item.full}
@@ -78,7 +97,10 @@ const withFull = await Promise.all(
   document.querySelectorAll<HTMLUListElement>('.grid').forEach((grid) => {
     const dialog = grid.nextElementSibling as HTMLDialogElement | null;
     if (!dialog || typeof dialog.showModal !== 'function') return;
-    const tiles = Array.from(grid.querySelectorAll<HTMLAnchorElement>('.tile'));
+    const allTiles = Array.from(grid.querySelectorAll<HTMLAnchorElement>('.tile'));
+    // Only cycle through tiles that are currently shown (the filter may hide some)
+    let tiles = allTiles;
+    const refresh = () => (tiles = allTiles.filter((el) => !(el.parentElement as HTMLElement).hidden));
     const img = dialog.querySelector('img')!;
     const video = dialog.querySelector('video')!;
     const title = dialog.querySelector('.v-title')!;
@@ -111,13 +133,44 @@ const withFull = await Promise.all(
       count.textContent = `${current + 1} / ${tiles.length}`;
     };
 
-    tiles.forEach((tile, i) =>
+    allTiles.forEach((tile) =>
       tile.addEventListener('click', (e) => {
         e.preventDefault();
-        show(i);
+        refresh();
+        show(tiles.indexOf(tile));
         dialog.showModal();
       }),
     );
+
+    // Swipe left/right on touch screens (ignored on the video controls and buttons)
+    let x0: number | null = null;
+    let y0 = 0;
+    dialog.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'mouse' || (e.target as HTMLElement).closest('video, button')) return;
+      x0 = e.clientX;
+      y0 = e.clientY;
+    });
+    dialog.addEventListener('pointerup', (e) => {
+      if (x0 === null) return;
+      const dx = e.clientX - x0;
+      const dy = e.clientY - y0;
+      x0 = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) show(current + (dx < 0 ? 1 : -1));
+    });
+
+    // Filter bar (gallery page only)
+    const bar = grid.previousElementSibling as HTMLElement | null;
+    if (bar?.classList.contains('gfilter')) {
+      bar.hidden = false;
+      const chips = [...bar.querySelectorAll<HTMLButtonElement>('.chip')];
+      chips.forEach((c) =>
+        c.addEventListener('click', () => {
+          const type = c.dataset.type ?? '';
+          chips.forEach((x) => x.setAttribute('aria-pressed', String(x === c)));
+          grid.querySelectorAll<HTMLLIElement>(':scope > li').forEach((li) => (li.hidden = !!type && li.dataset.type !== type));
+        }),
+      );
+    }
 
     dialog.querySelector('.prev')!.addEventListener('click', () => show(current - 1));
     dialog.querySelector('.next')!.addEventListener('click', () => show(current + 1));
@@ -137,6 +190,50 @@ const withFull = await Promise.all(
 </script>
 
 <style>
+  .gfilter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2);
+    margin-bottom: var(--s-6);
+  }
+  .gfilter[hidden] {
+    display: none;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-2);
+    height: 34px;
+    padding-inline: var(--s-3);
+    border-radius: var(--r-control);
+    border: 1px solid var(--line-strong);
+    background: transparent;
+    color: var(--text-2);
+    font: inherit;
+    font-size: var(--fs-13);
+    cursor: pointer;
+    transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+  }
+  .chip:hover {
+    background: var(--raised);
+    color: var(--text);
+  }
+  .chip .mono {
+    color: var(--text-3);
+  }
+  .chip[aria-pressed='true'] {
+    background: var(--text);
+    border-color: var(--text);
+    color: var(--page);
+  }
+  .chip[aria-pressed='true'] .mono {
+    color: inherit;
+    opacity: 0.7;
+  }
+  .grid li[hidden] {
+    display: none;
+  }
+
   .grid {
     list-style: none;
     margin: 0;
@@ -200,6 +297,7 @@ const withFull = await Promise.all(
 
   /* Viewer */
   .viewer {
+    touch-action: pan-y;
     width: 100vw;
     height: 100dvh;
     max-width: none;

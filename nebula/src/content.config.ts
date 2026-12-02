@@ -31,4 +31,20 @@ const legal = defineCollection({
   }),
 });
 
-export const collections = { projects, legal };
+// Notes (blog): src/content/notes/<lang>/<slug>.md — same slug in both languages.
+// draft: true keeps a post out of the build until it is ready.
+const notes = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/notes' }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      summary: z.string(),
+      date: z.coerce.date(),
+      tags: z.array(z.string()).default([]),
+      cover: image().optional(),
+      coverAlt: z.string().optional(),
+      draft: z.boolean().default(false),
+    }),
+});
+
+export const collections = { projects, legal, notes };

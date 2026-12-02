@@ -9,15 +9,20 @@ import { getProjects, type Project } from '../../../lib/content';
 export async function getStaticPaths() {
   const paths = [];
   for (const lang of langs) {
-    for (const project of await getProjects(lang)) {
-      paths.push({ params: { lang, slug: project.slug }, props: { project } });
-    }
+    const list = await getProjects(lang);
+    list.forEach((project, i) => {
+      // Same order as the work list (newest first); prev = newer, next = older
+      const prev = list[i - 1] ? { slug: list[i - 1].slug, title: list[i - 1].data.title } : null;
+      const next = list[i + 1] ? { slug: list[i + 1].slug, title: list[i + 1].data.title } : null;
+      paths.push({ params: { lang, slug: project.slug }, props: { project, prev, next } });
+    });
   }
   return paths;
 }
 
 const lang = Astro.params.lang as Lang;
-const { project } = Astro.props as { project: Project };
+type Link = { slug: string; title: string } | null;
+const { project, prev, next } = Astro.props as { project: Project; prev: Link; next: Link };
 const t = useT(lang);
 const { Content } = await render(project);
 const d = project.data;
@@ -93,6 +98,33 @@ const d = project.data;
       <div class="prose">
         <Content />
       </div>
+
+      <nav class="pager" aria-label={t('work.title')}>
+        {
+          prev ? (
+            <a class="pg prev" href={localizePath(lang, `/work/${prev.slug}/`)} rel="prev">
+              <span class="muted lbl">
+                <Icon name="arrow-left" size={16} />
+                {t('work.prev')}
+              </span>
+              <span class="ttl">{prev.title}</span>
+            </a>
+          ) : (
+            <span />
+          )
+        }
+        {
+          next && (
+            <a class="pg next" href={localizePath(lang, `/work/${next.slug}/`)} rel="next">
+              <span class="muted lbl">
+                {t('work.next')}
+                <Icon name="arrow-right" size={16} />
+              </span>
+              <span class="ttl">{next.title}</span>
+            </a>
+          )
+        }
+      </nav>
     </div>
   </article>
 </BaseLayout>
@@ -187,7 +219,52 @@ const d = project.data;
     color: var(--accent);
   }
 
+  .pager {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s-4);
+    margin-top: var(--s-16);
+    padding-top: var(--s-8);
+    border-top: 1px solid var(--line);
+  }
+  .pg {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-2);
+    padding: var(--s-4);
+    margin: calc(var(--s-4) * -1);
+    border-radius: var(--r-card);
+    text-decoration: none;
+    transition: background-color var(--t-fast) var(--ease);
+  }
+  .pg:hover {
+    background: var(--raised);
+  }
+  .pg.next {
+    text-align: right;
+    align-items: flex-end;
+    grid-column: 2;
+  }
+  .lbl {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-2);
+    font-size: var(--fs-13);
+  }
+  .ttl {
+    font-size: var(--fs-18);
+    font-weight: 500;
+    line-height: 1.35;
+  }
+
   @media (max-width: 720px) {
+    .pager {
+      grid-template-columns: 1fr;
+      gap: var(--s-8);
+    }
+    .pg.next {
+      grid-column: 1;
+    }
     .prose,
     .lead {
       font-size: var(--fs-16);

@@ -33,7 +33,26 @@ function readCaption(base: string, lang: Lang) {
 
 const dayOf = (d: Date) => Math.floor(d.getTime() / 86_400_000);
 
+// Optional gallery/order.txt: one file name (without extension) per line. Listed items come first, in that
+// order; everything else follows, newest first. Lines starting with # are ignored.
+function readOrder(): string[] {
+  try {
+    return fs
+      .readFileSync(path.resolve(process.cwd(), 'gallery/order.txt'), 'utf8')
+      .split(/\r?\n/)
+      .map((l) => l.trim().toLowerCase())
+      .filter((l) => l && !l.startsWith('#'));
+  } catch {
+    return [];
+  }
+}
+
 export function getGallery(lang: Lang): GalleryItem[] {
+  const order = readOrder();
+  const rank = (id: string) => {
+    const i = order.indexOf(id);
+    return i === -1 ? Number.MAX_SAFE_INTEGER : i;
+  };
   return Object.entries(files)
     .map(([key, mod]) => {
       const abs = path.resolve(process.cwd(), `.${key}`);
@@ -54,5 +73,5 @@ export function getGallery(lang: Lang): GalleryItem[] {
       };
     })
     // Newest first by day; files from the same day (e.g. a fresh git checkout) fall back to name order
-    .sort((a, b) => dayOf(b.date) - dayOf(a.date) || a.id.localeCompare(b.id));
+    .sort((a, b) => rank(a.id) - rank(b.id) || dayOf(b.date) - dayOf(a.date) || a.id.localeCompare(b.id));
 }

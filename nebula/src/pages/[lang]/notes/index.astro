@@ -1,0 +1,135 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Icon from '../../../components/Icon.astro';
+import { langs, useT, localizePath, formatDate, type Lang } from '../../../i18n/ui';
+import { getNotes } from '../../../lib/content';
+
+// Only build the notes pages once there is at least one published note
+export async function getStaticPaths() {
+  const paths = [];
+  for (const lang of langs) if ((await getNotes(lang)).length) paths.push({ params: { lang } });
+  return paths;
+}
+
+const lang = Astro.params.lang as Lang;
+const t = useT(lang);
+const notes = await getNotes(lang);
+---
+
+<BaseLayout lang={lang} title={t('notes.title')} description={t('notes.lead')}>
+  <section class="page">
+    <div class="container">
+      <header class="page-head">
+        <h1 class="enter">{t('notes.title')}</h1>
+        <p class="secondary enter" style="--i:1">{t('notes.lead')}</p>
+      </header>
+      <ol class="notes" role="list">
+        {
+          notes.map((n, i) => (
+            <li class="enter" style={`--i:${Math.min(i + 2, 5)}`}>
+              <a class="row" href={localizePath(lang, `/notes/${n.slug}/`)}>
+                <time class="mono muted" datetime={n.data.date.toISOString().slice(0, 10)}>
+                  {formatDate(n.data.date, lang)}
+                </time>
+                <span class="main">
+                  <span class="title">
+                    {n.data.title}
+                    {n.data.draft && <span class="draft mono">draft</span>}
+                  </span>
+                  <span class="summary secondary">{n.data.summary}</span>
+                </span>
+                <Icon name="arrow-right" class="arrow" />
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page {
+    padding-block: var(--s-16) var(--s-24);
+  }
+  .page-head {
+    margin-bottom: var(--s-12);
+    max-width: 760px;
+  }
+  h1 {
+    font-size: clamp(2rem, 1.4rem + 2vw, 2.5rem);
+    letter-spacing: -0.02em;
+  }
+  .page-head p {
+    margin-top: var(--s-3);
+    font-size: var(--fs-18);
+  }
+  .notes {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+  }
+  li {
+    border-bottom: 1px solid var(--line);
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 160px minmax(0, 1fr) 18px;
+    align-items: baseline;
+    gap: var(--s-6);
+    padding: var(--s-6) var(--s-4);
+    margin-inline: calc(var(--s-4) * -1);
+    border-radius: var(--r-card);
+    text-decoration: none;
+    transition: background-color var(--t-fast) var(--ease);
+  }
+  .row:hover {
+    background: var(--raised);
+  }
+  time {
+    font-size: var(--fs-13);
+  }
+  .main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-1);
+    max-width: var(--prose);
+  }
+  .title {
+    font-size: var(--fs-20);
+    font-weight: 500;
+    line-height: 1.35;
+  }
+  .summary {
+    font-size: var(--fs-15);
+    line-height: 1.55;
+  }
+  .draft {
+    margin-left: var(--s-2);
+    padding: 2px 6px;
+    border-radius: var(--r-tag);
+    border: 1px solid var(--line-strong);
+    font-size: var(--fs-12);
+    color: var(--text-3);
+    vertical-align: middle;
+  }
+  .row :global(.arrow) {
+    align-self: center;
+    color: var(--text-3);
+    transition: color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
+  }
+  .row:hover :global(.arrow) {
+    color: var(--accent);
+    transform: translateX(2px);
+  }
+  @media (max-width: 720px) {
+    .row {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--s-2);
+    }
+    .row :global(.arrow) {
+      display: none;
+    }
+  }
+</style>

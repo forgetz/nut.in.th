@@ -28,3 +28,15 @@ About 2–6 minutes per 5-second clip on an RTX 5060 Ti.
 - Look at every result; drop anything with garbled text, extra limbs or style drift
 - Re-encode PNGs (e.g. with sharp) before committing; ComfyUI embeds the prompt and workflow in PNG metadata
 - Put files where the site expects them (see the main README, "Images and video")
+
+## Pull from ComfyUI into the gallery
+
+```bash
+npm run gallery:pull            # newest 20 outputs -> inbox/ (git-ignored)
+npm run gallery:pull -- 50      # newest 50
+npm run gallery:add -- inbox/ComfyUI_00042_.png koi-pond "Koi pond" "บ่อปลาคาร์ป"
+npm run gallery:add -- inbox/clip_00007_.mp4 koi-pond "Koi pond" "บ่อปลาคาร์ป"   # video for an existing image
+```
+
+`add` re-encodes images to JPEG (strips the embedded prompt/workflow) and writes the title files.
+Add the slug to `gallery/order.txt` to control its position, then deploy.

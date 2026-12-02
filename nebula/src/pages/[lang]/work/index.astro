@@ -11,6 +11,13 @@ export function getStaticPaths() {
 const lang = Astro.params.lang as Lang;
 const t = useT(lang);
 const projects = await getProjects(lang);
+// Filter chips: one per project type, most common first
+const kinds = Object.entries(
+  projects.reduce<Record<string, number>>((acc, p) => {
+    if (p.data.kind) acc[p.data.kind] = (acc[p.data.kind] ?? 0) + 1;
+    return acc;
+  }, {}),
+).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
 ---
 
 <BaseLayout lang={lang} title={t('work.allTitle')}>
@@ -22,10 +29,43 @@ const projects = await getProjects(lang);
           {t('work.allLead')} <span class="mono muted">· {projects.length}</span>
         </p>
       </header>
+      <div class="filters" role="group" aria-label={t('work.filterLabel')} hidden>
+        <button type="button" class="chip" data-kind="" aria-pressed="true">
+          {t('work.filterAll')} <span class="mono muted">{projects.length}</span>
+        </button>
+        {
+          kinds.map(([k, n]) => (
+            <button type="button" class="chip" data-kind={k} aria-pressed="false">
+              {k} <span class="mono muted">{n}</span>
+            </button>
+          ))
+        }
+      </div>
       <ProjectList lang={lang} projects={projects} />
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  // Progressive enhancement: without JS every project is listed and the chips stay hidden
+  const bar = document.querySelector<HTMLElement>('.filters');
+  if (bar) {
+    bar.hidden = false;
+    const chips = [...bar.querySelectorAll<HTMLButtonElement>('.chip')];
+    const items = [...document.querySelectorAll<HTMLLIElement>('.log li')];
+    const apply = (kind: string) => {
+      chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.kind === kind)));
+      items.forEach((li) => (li.hidden = !!kind && li.dataset.kind !== kind));
+      const url = new URL(location.href);
+      if (kind) url.searchParams.set('type', kind);
+      else url.searchParams.delete('type');
+      history.replaceState(null, '', url);
+    };
+    chips.forEach((c) => c.addEventListener('click', () => apply(c.dataset.kind ?? '')));
+    const initial = new URL(location.href).searchParams.get('type') ?? '';
+    if (chips.some((c) => c.dataset.kind === initial)) apply(initial);
+  }
+</script>
 
 <style>
   .page {
@@ -38,6 +78,44 @@ const projects = await getProjects(lang);
     font-size: clamp(2rem, 1.4rem + 2vw, 2.5rem);
     letter-spacing: -0.02em;
   }
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2);
+    margin-bottom: var(--s-8);
+  }
+  .filters[hidden] {
+    display: none;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-2);
+    height: 34px;
+    padding-inline: var(--s-3);
+    border-radius: var(--r-control);
+    border: 1px solid var(--line-strong);
+    background: transparent;
+    color: var(--text-2);
+    font: inherit;
+    font-size: var(--fs-13);
+    cursor: pointer;
+    transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+  }
+  .chip:hover {
+    background: var(--raised);
+    color: var(--text);
+  }
+  .chip[aria-pressed='true'] {
+    background: var(--text);
+    border-color: var(--text);
+    color: var(--page);
+  }
+  .chip[aria-pressed='true'] .muted {
+    color: inherit;
+    opacity: 0.7;
+  }
+
   .page-head p {
     margin-top: var(--s-3);
     font-size: var(--fs-18);
