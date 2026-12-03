@@ -12,7 +12,7 @@ export const person = {
   '@id': `${SITE_URL}/#nut`,
   name: site.owner,
   url: `${SITE_URL}/`,
-  jobTitle: 'Back-end developer',
+  jobTitle: 'Developer (AI, automation, DevOps)',
   sameAs: [site.github, site.linkedin].filter(Boolean),
 };
 

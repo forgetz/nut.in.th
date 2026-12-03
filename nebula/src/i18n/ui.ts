@@ -18,7 +18,7 @@ export const site = {
 
 export const ui = {
   th: {
-    'meta.description': 'Nebula — รวมผลงานพัฒนาระบบหลังบ้านเว็บไซต์ของ Nut',
+    'meta.description': 'Nebula — Nut นักพัฒนาสาย AI ระบบอัตโนมัติ และ DevOps พร้อมผลงานตั้งแต่ปี 2011',
     'nav.work': 'ผลงาน',
     'nav.gallery': 'แกลเลอรี',
     'nav.notes': 'บันทึก',
@@ -37,8 +37,8 @@ export const ui = {
     'lang.switch': 'Read in English',
     // PLACEHOLDER: hero copy
     'hero.eyebrow': 'Nebula · nut.in.th',
-    'hero.title': 'งานพัฒนาระบบหลังบ้านของ Nut',
-    'hero.lead': 'ระบบหลังบ้านของเว็บไซต์องค์กร เว็บแคมเปญ แอปบน Facebook และระบบของหน่วยงานรัฐ ให้แบรนด์อย่าง Honda, Samsung, Snickers และพฤกษา',
+    'hero.title': 'Nut สร้างงานด้วย AI ระบบอัตโนมัติ และ DevOps',
+    'hero.lead': 'นักพัฒนาตั้งแต่ปี 2011 เริ่มจากระบบหลังบ้านให้แบรนด์อย่าง Honda, Samsung, Snickers และพฤกษา วันนี้ทำงาน AI, workflow อัตโนมัติ และดูแลเซิร์ฟเวอร์กับ pipeline เอง',
     'hero.primary': 'ดูผลงาน',
     'hero.secondary': 'ติดต่อ',
     'work.title': 'ผลงานที่เลือกมา',
@@ -84,7 +84,7 @@ export const ui = {
     'notfound.home': 'กลับหน้าแรก',
   },
   en: {
-    'meta.description': 'Nebula — back-end web development work by Nut',
+    'meta.description': 'Nebula — Nut, a developer working with AI, automation and DevOps, with work going back to 2011',
     'nav.work': 'Work',
     'nav.gallery': 'Gallery',
     'nav.notes': 'Notes',
@@ -102,8 +102,8 @@ export const ui = {
     'nav.skip': 'Skip to content',
     'lang.switch': 'อ่านภาษาไทย',
     'hero.eyebrow': 'Nebula · nut.in.th',
-    'hero.title': 'Back-end development work by Nut',
-    'hero.lead': 'The back end behind corporate sites, campaign sites, Facebook apps and government systems for brands such as Honda, Samsung, Snickers and Pruksa',
+    'hero.title': 'Nut builds with AI, automation and DevOps',
+    'hero.lead': 'A developer since 2011, starting with back ends for brands such as Honda, Samsung, Snickers and Pruksa. Today: AI, automated workflows, and running my own servers and pipelines',
     'hero.primary': 'See the work',
     'hero.secondary': 'Contact',
     'work.title': 'Selected work',
