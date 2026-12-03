@@ -1,0 +1,68 @@
+[
+  {
+    "name": "hero-h1-veils",
+    "image": "out/hero-h1-veils.png",
+    "width": 1344,
+    "height": 768,
+    "seconds": 10,
+    "seed": 9201,
+    "loop": true,
+    "crf": 24,
+    "prompt": "Very slow, calm, continuous motion: the translucent veils of glowing nebula gas drift and swirl gently, faint stars twinkle softly, extremely slow camera push-in. Smooth and steady, no camera shake, no flashing, no sudden changes, no new objects."
+  },
+  {
+    "name": "hero-h2-galaxy",
+    "image": "out/hero-h2-galaxy.png",
+    "width": 1344,
+    "height": 768,
+    "seconds": 10,
+    "seed": 9202,
+    "loop": true,
+    "crf": 24,
+    "prompt": "Very slow, calm, continuous motion: the spiral galaxy rotates almost imperceptibly, its golden core glows softly, faint stars twinkle, extremely slow camera push-in. Smooth and steady, no camera shake, no flashing, no sudden changes, no new objects."
+  },
+  {
+    "name": "hero-h3-planet-b",
+    "image": "out/hero-h3-planet.png",
+    "width": 1344,
+    "height": 768,
+    "seconds": 6,
+    "seed": 9303,
+    "loop": true,
+    "crf": 24,
+    "prompt": "Very slow, calm, continuous motion: the bright rim of light along the planet's edge shimmers gently, faint stars twinkle softly. The camera is completely still and locked off. The overall image stays exactly the same; only very subtle, slow shimmering of light. No zoom, no movement of large shapes, no new objects, no flashing, no transformation."
+  },
+  {
+    "name": "hero-h4-cluster-b",
+    "image": "out/hero-h4-cluster.png",
+    "width": 1344,
+    "height": 768,
+    "seconds": 6,
+    "seed": 9304,
+    "loop": true,
+    "crf": 24,
+    "prompt": "Very slow, calm, continuous motion: the glowing nebula clouds drift gently around the star cluster, the blue stars sparkle softly. The camera is completely still and locked off. The overall image stays exactly the same; only very subtle, slow shimmering of light. No zoom, no movement of large shapes, no new objects, no flashing, no transformation."
+  },
+  {
+    "name": "hero-h5-ribbons-b",
+    "image": "out/hero-h5-ribbons.png",
+    "width": 1344,
+    "height": 768,
+    "seconds": 6,
+    "seed": 9305,
+    "loop": true,
+    "crf": 24,
+    "prompt": "Very slow, calm, continuous motion: the luminous ribbons of gas flow and undulate gracefully like silk, faint stars twinkle softly. The camera is completely still and locked off. The overall image stays exactly the same; only very subtle, slow shimmering of light. No zoom, no movement of large shapes, no new objects, no flashing, no transformation."
+  },
+  {
+    "name": "hero-h6-dust-b",
+    "image": "out/hero-h6-dust.png",
+    "width": 1344,
+    "height": 768,
+    "seconds": 6,
+    "seed": 9306,
+    "loop": true,
+    "crf": 24,
+    "prompt": "Very slow, calm, continuous motion: the golden nebula cloud and dark dust lanes drift and billow gently, faint stars twinkle softly. The camera is completely still and locked off. The overall image stays exactly the same; only very subtle, slow shimmering of light. No zoom, no movement of large shapes, no new objects, no flashing, no transformation."
+  }
+]

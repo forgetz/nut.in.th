@@ -21,7 +21,7 @@ export const getStaticPaths: GetStaticPaths = async () => {
   for (const lang of langs as Lang[]) {
     const t = useT(lang);
     const site = 'nut.in.th';
-    add(`${lang}/home`, { title: t('hero.title'), subtitle: t('hero.lead'), kicker: site, background: 'src/assets/hero-nebula.jpg', bgPosition: 'right' });
+    add(`${lang}/home`, { title: t('hero.title'), subtitle: t('hero.lead'), kicker: site, background: 'src/assets/hero/h2-galaxy.jpg', bgPosition: 'right' });
     add(`${lang}/work`, { title: t('work.allTitle'), subtitle: t('work.allLead'), kicker: `${t('nav.work')} · ${site}`, background: 'src/assets/space/blackhole.jpg', bgPosition: 'right' });
     add(`${lang}/gallery`, { title: t('gallery.title'), subtitle: t('gallery.lead'), kicker: `${t('nav.gallery')} · ${site}`, background: 'src/assets/space/cluster.jpg', bgPosition: 'right' });
     add(`${lang}/sites`, { title: t('sites.title'), subtitle: t('sites.lead'), kicker: `${t('nav.sites')} · ${site}`, background: 'src/assets/space/saturn.jpg', bgPosition: 'right' });

@@ -9,35 +9,55 @@ interface Props {
 const { lang } = Astro.props;
 const t = useT(lang);
 
-// Photo: src/assets/hero-nebula.(jpg|png|webp). Motion: src/assets/hero-loop.mp4 (seamless loop) or, failing
-// that, src/assets/hero.mp4 (plays once). Video is skipped for reduced motion and data saver.
-const found = import.meta.glob<{ default: ImageMetadata }>('../assets/hero-nebula.{jpg,jpeg,png,webp}', { eager: true });
-const photo = Object.values(found)[0]?.default;
-const clips = import.meta.glob<string>(['../assets/hero-loop.mp4', '../assets/hero.mp4'], { eager: true, query: '?url', import: 'default' });
-const loopClip = clips['../assets/hero-loop.mp4'];
-const clip = loopClip ?? clips['../assets/hero.mp4'];
+// Scenes: src/assets/hero/<name>.(jpg|png|webp), each with an optional seamless loop <name>.mp4 next to it.
+// One scene is picked at random on every visit. Video is skipped for reduced motion and data saver.
+const photos = import.meta.glob<{ default: ImageMetadata }>('../assets/hero/*.{jpg,jpeg,png,webp}', { eager: true });
+const clips = import.meta.glob<string>('../assets/hero/*.mp4', { eager: true, query: '?url', import: 'default' });
+const scenes = Object.keys(photos)
+  .sort()
+  .map((p) => ({ photo: photos[p].default, clip: clips[p.replace(/\.\w+$/, '.mp4')] ?? '' }));
 ---
 
 <section class="hero" aria-labelledby="hero-title">
   <div class="media" data-parallax>
     {
-      photo && (
+      scenes.map((s, i) => (
         <Image
           class="photo"
-          src={photo}
+          src={s.photo}
           alt=""
-          widths={[960, 1600, 2400]}
+          data-i={i}
+          data-clip={s.clip}
+          hidden={i !== 0}
+          widths={[960, 1600, 2560]}
           sizes="100vw"
-          loading="eager"
-          fetchpriority="high"
+          loading="lazy"
+          decoding="async"
           format="webp"
-          quality={80}
+          quality={82}
         />
-      )
+      ))
     }
-    {photo && clip && <video class="photo motion" data-src={clip} data-loop={loopClip ? '1' : ''} muted playsinline preload="none" aria-hidden="true" tabindex="-1" />}
+    <script is:inline define:vars={{ n: scenes.length }}>
+      // Pick the scene before layout, so only that one photo is fetched (hidden lazy images never load)
+      (function () {
+        var media = document.currentScript.parentElement;
+        var pick = Math.floor(Math.random() * n);
+        media.querySelectorAll('img.photo').forEach(function (img, i) {
+          img.hidden = i !== pick;
+          if (i === pick) {
+            img.setAttribute('fetchpriority', 'high');
+            img.loading = 'eager';
+          }
+        });
+        media.dataset.scene = String(pick);
+      })();
+    </script>
+    <video class="photo motion" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+    <video class="photo motion" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
   </div>
   <div class="vignette" aria-hidden="true"></div>
+  <div class="glow" aria-hidden="true"></div>
 
   <div class="container inner">
     <div class="copy">
@@ -61,36 +81,102 @@ const clip = loopClip ?? clips['../assets/hero.mp4'];
 
 <script>
   const hero = document.querySelector<HTMLElement>('.hero');
-  const v = hero?.querySelector<HTMLVideoElement>('video.motion');
   const media = hero?.querySelector<HTMLElement>('[data-parallax]');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
-  if (v && !reduce && !saveData && v.dataset.src) {
-    v.loop = v.dataset.loop === '1';
-    v.addEventListener('playing', () => v.classList.add('is-on'), { once: true });
-    v.src = v.dataset.src;
-    v.play().catch(() => {});
-    // Pause the loop when the hero scrolls out of view
-    new IntersectionObserver(([e]) => (e.isIntersecting ? v.play().catch(() => {}) : v.pause())).observe(hero!);
+
+  // ---- Seamless loop: two players of the same clip crossfade near the end, so the seam never shows ----
+  const photo = media?.querySelector<HTMLImageElement>('img.photo:not([hidden])');
+  const src = photo?.dataset.clip;
+  const [a, b] = Array.from(media?.querySelectorAll<HTMLVideoElement>('video.motion') ?? []);
+  let inView = true;
+  if (hero && a && b && src && !reduce && !saveData) {
+    const FADE = 1.2; // seconds of overlap
+    let cur = a;
+    let next = b;
+    let swapping = false;
+    for (const v of [a, b]) v.src = src;
+    a.preload = 'auto';
+    a.addEventListener('canplaythrough', () => a.classList.add('is-on'), { once: true });
+    a.play().catch(() => {});
+    b.preload = 'auto';
+    b.load();
+
+    const tick = () => {
+      if (!swapping && cur.duration && cur.currentTime > cur.duration - FADE - 0.15) {
+        swapping = true;
+        next.currentTime = 0;
+        next.play().catch(() => {});
+        next.classList.add('is-on', 'front');
+        cur.classList.remove('front');
+        setTimeout(() => {
+          cur.classList.remove('is-on');
+          cur.pause();
+          [cur, next] = [next, cur];
+          swapping = false;
+        }, FADE * 1000);
+      }
+      if (inView) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+
+    new IntersectionObserver(([e]) => {
+      inView = e.isIntersecting;
+      if (inView) {
+        cur.play().catch(() => {});
+        requestAnimationFrame(tick);
+      } else {
+        a.pause();
+        b.pause();
+      }
+    }).observe(hero);
   }
+
+  // ---- Eased parallax: the sky lags behind the scroll and drifts a little with the mouse ----
   if (media && hero && !reduce) {
-    // Gentle parallax: the sky drifts slower than the page and the copy fades as you scroll away
     const copy = hero.querySelector<HTMLElement>('.copy');
-    let ticking = false;
+    const fine = window.matchMedia('(pointer: fine)').matches;
+    const target = { y: 0, mx: 0, my: 0 };
+    const now = { y: 0, mx: 0, my: 0 };
+    let running = false;
+
+    const frame = () => {
+      let moving = false;
+      for (const k of ['y', 'mx', 'my'] as const) {
+        const d = target[k] - now[k];
+        if (Math.abs(d) > 0.05) moving = true;
+        now[k] += d * 0.08;
+      }
+      media.style.transform = `translate3d(${now.mx * 10}px, ${now.y * 0.2 + now.my * 8}px, 0) scale(1.06)`;
+      if (copy) copy.style.opacity = String(Math.max(0, 1 - now.y / (window.innerHeight * 0.7)));
+      running = moving;
+      if (moving) requestAnimationFrame(frame);
+    };
+    const kick = () => {
+      if (!running) {
+        running = true;
+        requestAnimationFrame(frame);
+      }
+    };
     window.addEventListener(
       'scroll',
       () => {
-        if (ticking) return;
-        ticking = true;
-        requestAnimationFrame(() => {
-          const y = Math.min(window.scrollY, window.innerHeight);
-          media.style.transform = `translate3d(0, ${y * 0.35}px, 0) scale(${1.06 + y * 0.0001})`;
-          if (copy) copy.style.opacity = String(Math.max(0, 1 - y / (window.innerHeight * 0.7)));
-          ticking = false;
-        });
+        target.y = Math.min(window.scrollY, window.innerHeight);
+        kick();
       },
       { passive: true },
     );
+    if (fine) {
+      hero.addEventListener('pointermove', (e) => {
+        target.mx = (e.clientX / window.innerWidth) * 2 - 1;
+        target.my = (e.clientY / window.innerHeight) * 2 - 1;
+        kick();
+      });
+      hero.addEventListener('pointerleave', () => {
+        target.mx = target.my = 0;
+        kick();
+      });
+    }
   }
 </script>
 
@@ -111,6 +197,9 @@ const clip = loopClip ?? clips['../assets/hero.mp4'];
     z-index: -3;
     transform: scale(1.06);
     will-change: transform;
+    /* The picture itself fades out at the bottom, so there is no band where it meets the page */
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 62%, rgb(0 0 0 / 0.55) 82%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 62%, rgb(0 0 0 / 0.55) 82%, transparent 100%);
   }
 
   .photo {
@@ -121,22 +210,66 @@ const clip = loopClip ?? clips['../assets/hero.mp4'];
     object-fit: cover;
     object-position: 70% 50%;
   }
+  .photo[hidden] {
+    display: none;
+  }
 
   .motion {
     opacity: 0;
-    transition: opacity 1200ms var(--ease);
+    transition: opacity 1800ms cubic-bezier(0.4, 0, 0.2, 1);
   }
   .motion.is-on {
     opacity: 1;
   }
+  .motion.front {
+    z-index: 1;
+  }
+  /* During a loop swap the incoming player fades over the outgoing one in 1.2 s */
+  .motion.is-on.front {
+    transition-duration: 1200ms;
+  }
 
+  /* Eased multi-stop shading: no visible edge between the sky and the dark side under the copy */
   .vignette {
     position: absolute;
     inset: 0;
     z-index: -2;
     background:
-      linear-gradient(90deg, rgb(5 6 10 / 0.88) 0%, rgb(5 6 10 / 0.55) 40%, rgb(5 6 10 / 0) 75%),
-      linear-gradient(180deg, rgb(5 6 10 / 0.55) 0%, transparent 25%, transparent 70%, var(--void) 100%);
+      linear-gradient(
+        90deg,
+        rgb(5 6 10 / 0.9) 0%,
+        rgb(5 6 10 / 0.82) 14%,
+        rgb(5 6 10 / 0.66) 28%,
+        rgb(5 6 10 / 0.44) 42%,
+        rgb(5 6 10 / 0.22) 56%,
+        rgb(5 6 10 / 0.07) 70%,
+        rgb(5 6 10 / 0) 82%
+      ),
+      linear-gradient(
+        180deg,
+        rgb(5 6 10 / 0.5) 0%,
+        rgb(5 6 10 / 0.18) 10%,
+        transparent 22%,
+        transparent 64%,
+        rgb(5 6 10 / 0.35) 80%,
+        rgb(5 6 10 / 0.8) 92%,
+        var(--void) 100%
+      );
+  }
+
+  /* Faint teal/amber light behind the headline ties the copy to the scene */
+  .glow {
+    position: absolute;
+    left: -10%;
+    top: 20%;
+    width: 70%;
+    height: 70%;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(closest-side at 35% 45%, rgb(92 198 210 / 0.1), transparent),
+      radial-gradient(closest-side at 60% 65%, rgb(242 166 90 / 0.06), transparent);
+    filter: blur(20px);
   }
 
   .inner {
@@ -221,8 +354,22 @@ const clip = loopClip ?? clips['../assets/hero.mp4'];
   }
 
   @media (max-width: 720px) {
+    .photo {
+      object-position: 72% 30%;
+    }
     .vignette {
-      background: linear-gradient(180deg, rgb(5 6 10 / 0.35) 0%, rgb(5 6 10 / 0.6) 45%, rgb(5 6 10 / 0.95) 85%, var(--void) 100%);
+      background: linear-gradient(
+        180deg,
+        rgb(5 6 10 / 0.3) 0%,
+        rgb(5 6 10 / 0.2) 25%,
+        rgb(5 6 10 / 0.45) 45%,
+        rgb(5 6 10 / 0.75) 65%,
+        rgb(5 6 10 / 0.93) 85%,
+        var(--void) 100%
+      );
+    }
+    .glow {
+      display: none;
     }
     .inner {
       align-items: flex-end;

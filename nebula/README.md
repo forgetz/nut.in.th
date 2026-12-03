@@ -35,7 +35,7 @@ Every page exists in Thai (`/th/…`) and English (`/en/…`). `/` sends visitor
 | Projects | `src/content/projects/th/<slug>.md` + `en/<slug>.md` (same file name in both) |
 | Sub-site links | `src/data/sites.ts` |
 | Terms / privacy | `src/content/legal/{th,en}/{terms,privacy}.md` (update `updated:` when you change them) |
-| Hero photo | put `src/assets/hero-nebula.jpg` (or .png/.webp). It is picked up automatically |
+| Hero scenes | put images in `src/assets/hero/` (jpg/png/webp), each with an optional seamless loop `<same-name>.mp4`. One is picked at random per visit |
 | Colours, spacing, type | `src/styles/tokens.css` |
 
 Anything marked **PLACEHOLDER** should be replaced with real details. The legal pages are a reasonable template for a personal portfolio, not legal advice.
@@ -78,7 +78,7 @@ The UI follows the [unslop](https://github.com/heydamir/unslop) rules: one ink n
 
 ## Images and video
 
-- Hero: `src/assets/hero-nebula.jpg` (photo) + optional `src/assets/hero.mp4` (plays once, stops on the last frame, skipped for reduced motion / data saver)
+- Hero: random scene from `src/assets/hero/` (photo + optional `<name>.mp4` loop, crossfaded so the seam never shows; skipped for reduced motion / data saver). Loop jobs: `scripts/comfy/examples/hero-videos.json`
 - Sub-site cards: `src/assets/sites/<id>.jpg` + optional `<id>.mp4` (plays on hover or focus)
 - Gallery: `gallery/<name>.jpg` + optional `<name>.mp4`
 - About: `src/assets/about.jpg`; NebulaStudio page: `src/assets/nebula-studio.jpg`; 404: `src/assets/404.jpg`; share image: `public/og.jpg`

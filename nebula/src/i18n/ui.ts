@@ -12,7 +12,7 @@ export const site = {
   email: 'hello@nut.in.th', // PLACEHOLDER: public contact address
   github: 'https://github.com/forgetz',
   linkedin: '', // PLACEHOLDER: leave empty to hide
-  // Credit for the hero photo (src/assets/hero-nebula.*). Leave empty if it is your own image.
+  // Credit for the hero photo (src/assets/hero/*). Leave empty if it is your own image.
   heroCredit: { th: '', en: '' },
 };
 
