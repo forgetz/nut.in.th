@@ -1,6 +1,6 @@
 ---
 // Full-bleed space backdrop: an optimized still plus an optional looping clip that only loads and plays while
-// on screen. Reduced-motion and data-saver visitors keep the still. Fades into the page at top and bottom.
+// on screen. Data-saver visitors keep the still. Fades into the page at top and bottom.
 // Scenes live in src/assets/space/<name>.(jpg|png|webp) with an optional <name>.mp4 next to them.
 import { getImage } from 'astro:assets';
 
@@ -40,9 +40,8 @@ const small = still ? await getImage({ src: still, width: 960, format: 'webp', q
 
 <script>
   // Play each backdrop clip only while it is visible; load the file the first time it is needed
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
-  if (!reduce && !saveData && 'IntersectionObserver' in window) {
+  if (!saveData && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {

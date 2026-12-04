@@ -78,7 +78,7 @@ The UI follows the [unslop](https://github.com/heydamir/unslop) rules: one ink n
 
 ## Images and video
 
-- Hero: random scene from `src/assets/hero/` (photo + optional `<name>.mp4` loop, crossfaded so the seam never shows; skipped for reduced motion / data saver). Loop jobs: `scripts/comfy/examples/hero-videos.json`
+- Hero: random scene from `src/assets/hero/` (photo + optional `<name>.mp4` loop, crossfaded so the seam never shows; skipped only for data saver). Loop jobs: `scripts/comfy/examples/hero-videos.json`
 - Sub-site cards: `src/assets/sites/<id>.jpg` + optional `<id>.mp4` (plays on hover or focus)
 - Gallery: `gallery/<name>.jpg` + optional `<name>.mp4`
 - About: `src/assets/about.jpg`; NebulaStudio page: `src/assets/nebula-studio.jpg`; 404: `src/assets/404.jpg`; share image: `public/og.jpg`

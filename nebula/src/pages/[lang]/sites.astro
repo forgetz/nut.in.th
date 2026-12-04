@@ -61,10 +61,9 @@ const clips: Record<string, string> = Object.fromEntries(
 </BaseLayout>
 
 <script>
-  // Card clips: play while hovered or focused, reset when left. Skipped for touch-only devices and reduced motion.
+  // Card clips: play while hovered or focused, reset when left. Skipped for touch-only devices.
   const canHover = window.matchMedia('(hover: hover)').matches;
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (canHover && !reduce) {
+  if (canHover) {
     document.querySelectorAll<HTMLAnchorElement>('.site').forEach((card) => {
       const v = card.querySelector<HTMLVideoElement>('video.clip');
       if (!v) return;

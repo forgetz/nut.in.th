@@ -136,8 +136,8 @@ const withFull = await Promise.all(
     };
 
     // Hover / keyboard focus plays the tile's silent clip inline; leaving resets it.
-    // Touch screens skip this and open the viewer on tap. Reduced motion keeps the still.
-    if (window.matchMedia('(hover: hover)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    // Touch screens skip this and open the viewer on tap.
+    if (window.matchMedia('(hover: hover)').matches) {
       allTiles.forEach((tile) => {
         const clip = tile.querySelector<HTMLVideoElement>('video.tclip');
         if (!clip) return;
@@ -369,14 +369,12 @@ const withFull = await Promise.all(
     gap: var(--s-4);
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    .viewer[open] {
-      animation: fade 200ms var(--ease);
-    }
-    @keyframes fade {
-      from {
-        opacity: 0;
-      }
+  .viewer[open] {
+    animation: fade 200ms var(--ease);
+  }
+  @keyframes fade {
+    from {
+      opacity: 0;
     }
   }
 

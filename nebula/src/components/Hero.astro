@@ -10,7 +10,7 @@ const { lang } = Astro.props;
 const t = useT(lang);
 
 // Scenes: src/assets/hero/<name>.(jpg|png|webp), each with an optional seamless loop <name>.mp4 next to it.
-// One scene is picked at random on every visit. Video is skipped for reduced motion and data saver.
+// One scene is picked at random on every visit. Video is skipped only for data saver.
 const photos = import.meta.glob<{ default: ImageMetadata }>('../assets/hero/*.{jpg,jpeg,png,webp}', { eager: true });
 const clips = import.meta.glob<string>('../assets/hero/*.mp4', { eager: true, query: '?url', import: 'default' });
 const scenes = Object.keys(photos)
@@ -82,7 +82,6 @@ const scenes = Object.keys(photos)
 <script>
   const hero = document.querySelector<HTMLElement>('.hero');
   const media = hero?.querySelector<HTMLElement>('[data-parallax]');
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
 
   // ---- Seamless loop: two players of the same clip crossfade near the end, so the seam never shows ----
@@ -90,7 +89,7 @@ const scenes = Object.keys(photos)
   const src = photo?.dataset.clip;
   const [a, b] = Array.from(media?.querySelectorAll<HTMLVideoElement>('video.motion') ?? []);
   let inView = true;
-  if (hero && a && b && src && !reduce && !saveData) {
+  if (hero && a && b && src && !saveData) {
     const FADE = 1.2; // seconds of overlap
     let cur = a;
     let next = b;
@@ -133,7 +132,7 @@ const scenes = Object.keys(photos)
   }
 
   // ---- Eased parallax: the sky lags behind the scroll and drifts a little with the mouse ----
-  if (media && hero && !reduce) {
+  if (media && hero) {
     const copy = hero.querySelector<HTMLElement>('.copy');
     const fine = window.matchMedia('(pointer: fine)').matches;
     const target = { y: 0, mx: 0, my: 0 };
@@ -333,23 +332,21 @@ const scenes = Object.keys(photos)
     background: var(--accent);
     box-shadow: 0 0 10px var(--accent);
   }
-  @media (prefers-reduced-motion: no-preference) {
-    .scroll-cue span {
-      animation: cue 1.8s var(--ease) infinite;
+  .scroll-cue span {
+    animation: cue 1.8s var(--ease) infinite;
+  }
+  @keyframes cue {
+    0% {
+      transform: translateY(0);
+      opacity: 1;
     }
-    @keyframes cue {
-      0% {
-        transform: translateY(0);
-        opacity: 1;
-      }
-      70% {
-        transform: translateY(16px);
-        opacity: 0;
-      }
-      100% {
-        transform: translateY(0);
-        opacity: 0;
-      }
+    70% {
+      transform: translateY(16px);
+      opacity: 0;
+    }
+    100% {
+      transform: translateY(0);
+      opacity: 0;
     }
   }
 

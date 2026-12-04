@@ -1,6 +1,6 @@
 ---
 // Site-wide animated starfield: 3 layers of twinkling stars with scroll/mouse parallax and an occasional
-// shooting star. One rAF loop, paused when the tab is hidden; a single static frame for reduced motion.
+// shooting star. One rAF loop, paused when the tab is hidden.
 ---
 
 <canvas class="starfield" aria-hidden="true"></canvas>
@@ -9,7 +9,6 @@
   const canvas = document.querySelector<HTMLCanvasElement>('canvas.starfield');
   const ctx = canvas?.getContext('2d');
   if (canvas && ctx) {
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     type Star = { x: number; y: number; r: number; a: number; tw: number; ph: number; layer: number; hue: number };
     let w = 0;
@@ -62,7 +61,7 @@
         x = ((x % w) + w) % w;
         y = ((y % (h * 1.6)) + h * 1.6) % (h * 1.6);
         if (y > h + 4) continue;
-        const twinkle = reduce ? 1 : 0.65 + 0.35 * Math.sin(t * 0.001 * s.tw + s.ph);
+        const twinkle = 0.65 + 0.35 * Math.sin(t * 0.001 * s.tw + s.ph);
         ctx.globalAlpha = s.a * twinkle;
         ctx.fillStyle = s.hue < 0 ? '#ffffff' : `hsl(${s.hue} 80% 75%)`;
         ctx.beginPath();
@@ -77,7 +76,7 @@
         }
       }
       // shooting star
-      if (!reduce) {
+      {
         if (!shoot && t > nextShoot) {
           shoot = { x: Math.random() * w * 0.7 + w * 0.2, y: Math.random() * h * 0.4, vx: -9 - Math.random() * 5, vy: 3 + Math.random() * 2, life: 1 };
           nextShoot = t + 7000 + Math.random() * 9000;
@@ -110,8 +109,7 @@
     };
     const start = () => {
       cancelAnimationFrame(raf);
-      if (reduce) draw(0);
-      else raf = requestAnimationFrame(loop);
+      raf = requestAnimationFrame(loop);
     };
 
     seed();
@@ -119,18 +117,13 @@
     let rt = 0;
     window.addEventListener('resize', () => {
       clearTimeout(rt);
-      rt = window.setTimeout(() => {
-        seed();
-        if (reduce) draw(0);
-      }, 150);
+      rt = window.setTimeout(seed, 150);
     });
-    if (!reduce) {
-      window.addEventListener('pointermove', (e) => {
-        tmx = e.clientX / w - 0.5;
-        tmy = e.clientY / h - 0.5;
-      });
-      document.addEventListener('visibilitychange', () => (document.hidden ? cancelAnimationFrame(raf) : start()));
-    }
+    window.addEventListener('pointermove', (e) => {
+      tmx = e.clientX / w - 0.5;
+      tmy = e.clientY / h - 0.5;
+    });
+    document.addEventListener('visibilitychange', () => (document.hidden ? cancelAnimationFrame(raf) : start()));
   }
 </script>
 

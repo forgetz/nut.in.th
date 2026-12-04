@@ -105,7 +105,7 @@ const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <script>
       // Scroll reveal: elements with .reveal fade and rise in once as they enter the viewport
       const els = document.querySelectorAll<HTMLElement>('.reveal');
-      if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (!('IntersectionObserver' in window)) {
         els.forEach((el) => el.classList.add('is-in'));
       } else {
         const io = new IntersectionObserver(
