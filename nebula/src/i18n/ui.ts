@@ -9,7 +9,10 @@ export const defaultLang: Lang = 'th';
 export const site = {
   brand: 'Nebula',
   owner: 'Nut', // PLACEHOLDER: your name as it should appear
-  email: 'hello@nut.in.th', // PLACEHOLDER: public contact address
+  // Contact email, base64 then reversed so it never appears in the source or HTML. Shown only when a visitor
+  // clicks a "Show email" link (src/lib/email-reveal.ts). To change it:
+  //   node -e "console.log(Buffer.from('you@example.com').toString('base64').split('').reverse().join(''))"
+  emailCode: '==QbvNmLslWYtdGQ6RWYlJ3Y',
   github: 'https://github.com/forgetz',
   linkedin: '', // PLACEHOLDER: leave empty to hide
   // Credit for the hero photo (src/assets/hero/*). Leave empty if it is your own image.

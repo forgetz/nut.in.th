@@ -11,7 +11,6 @@ export const studio = {
   privacy: '/en/privacy/',
   terms: '/en/terms/',
   developer: `${site.owner} · nut.in.th`,
-  email: site.email, // inbox for privacy and deletion requests
 };
 
 // Must match the scopes requested in the app's OAuth config and in Google Cloud Console.

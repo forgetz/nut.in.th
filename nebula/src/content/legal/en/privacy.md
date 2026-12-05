@@ -18,7 +18,7 @@ The apps are private tools. Only Google accounts that the owner has added can si
 
 ## Data controller
 
-The owner of nut.in.th is the data controller. Contact: [hello@nut.in.th](mailto:hello@nut.in.th)
+The owner of nut.in.th is the data controller. Contact: [show email](#email)
 
 ## The website nut.in.th
 
@@ -73,13 +73,13 @@ The use and transfer of information received from Google APIs by NebulaStudio, L
 ## Keeping and deleting your data
 
 - Your data is kept while your account is active in an app
-- To delete it sooner, email [hello@nut.in.th](mailto:hello@nut.in.th). Your profile data, tokens and stored files will be deleted within 7 days of your request
+- To delete it sooner, email [show email](#email). Your profile data, tokens and stored files will be deleted within 7 days of your request
 - You can remove any app's access to your Google account at any time at [myaccount.google.com/permissions](https://myaccount.google.com/permissions)
 - Videos already published to YouTube stay on your channel until you remove them in YouTube
 
 ## Your rights
 
-Under the PDPA you may request access to, a copy of, correction, deletion, restriction or portability of your personal data, object to processing, and complain to the Personal Data Protection Committee. To exercise these rights, email [hello@nut.in.th](mailto:hello@nut.in.th).
+Under the PDPA you may request access to, a copy of, correction, deletion, restriction or portability of your personal data, object to processing, and complain to the Personal Data Protection Committee. To exercise these rights, email [show email](#email).
 
 ## Links to other sites
 

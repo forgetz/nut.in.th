@@ -30,7 +30,7 @@ Every page exists in Thai (`/th/…`) and English (`/en/…`). `/` sends visitor
 
 | What | Where |
 | --- | --- |
-| Name, contact email, GitHub/LinkedIn, hero credit | `src/i18n/ui.ts` → `site` |
+| Name, contact email (encoded `emailCode`, revealed on click), GitHub/LinkedIn, hero credit | `src/i18n/ui.ts` → `site` |
 | All UI text (both languages) | `src/i18n/ui.ts` → `ui.th` / `ui.en` |
 | Projects | `src/content/projects/th/<slug>.md` + `en/<slug>.md` (same file name in both) |
 | Sub-site links | `src/data/sites.ts` |

@@ -93,11 +93,14 @@ const appLd = {
           <a href={studio.home}>About {studio.name}</a>
           <a href={studio.privacy}>Privacy policy</a>
           <a href={studio.terms}>Terms of service</a>
-          <a href={`mailto:${studio.email}`}>{studio.email}</a>
+          <a href="#email">Show email</a>
           <a href="/th/" lang="th">nut.in.th</a>
         </nav>
       </div>
     </footer>
+    <script>
+      import '../lib/email-reveal';
+    </script>
   </body>
 </html>
 

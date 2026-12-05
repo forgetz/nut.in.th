@@ -58,4 +58,4 @@ These terms are governed by the laws of the Kingdom of Thailand.
 
 ## Contact
 
-Questions about these terms: [hello@nut.in.th](mailto:hello@nut.in.th)
+Questions about these terms: [show email](#email)
