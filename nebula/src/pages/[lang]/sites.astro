@@ -19,7 +19,7 @@ const coverFiles = import.meta.glob<{ default: ImageMetadata }>('../../assets/si
 const covers: Record<string, ImageMetadata> = Object.fromEntries(
   Object.entries(coverFiles).map(([file, mod]) => [file.split('/').pop()!.replace(/\.[^.]+$/, ''), mod.default]),
 );
-// Optional short clip per site: src/assets/sites/<id>.mp4, played only on hover / keyboard focus
+// Optional seamless loop per site: src/assets/sites/<id>.mp4, plays on its own while the card is on screen
 const clipFiles = import.meta.glob<string>('../../assets/sites/*.mp4', { eager: true, query: '?url', import: 'default' });
 const clips: Record<string, string> = Object.fromEntries(
   Object.entries(clipFiles).map(([file, url]) => [file.split('/').pop()!.replace(/\.mp4$/, ''), url]),
@@ -61,26 +61,25 @@ const clips: Record<string, string> = Object.fromEntries(
 </BaseLayout>
 
 <script>
-  // Card clips: play while hovered or focused, reset when left. Skipped for touch-only devices.
-  const canHover = window.matchMedia('(hover: hover)').matches;
-  if (canHover) {
-    document.querySelectorAll<HTMLAnchorElement>('.site').forEach((card) => {
-      const v = card.querySelector<HTMLVideoElement>('video.clip');
-      if (!v) return;
-      const start = () => {
-        if (!v.src && v.dataset.src) v.src = v.dataset.src;
-        v.play().then(() => v.classList.add('is-on')).catch(() => {});
-      };
-      const stop = () => {
-        v.classList.remove('is-on');
-        v.pause();
-        v.currentTime = 0;
-      };
-      card.addEventListener('mouseenter', start);
-      card.addEventListener('focus', start);
-      card.addEventListener('mouseleave', stop);
-      card.addEventListener('blur', stop);
-    });
+  // Card clips loop on their own while on screen, on every device; the file loads the first time it is needed.
+  // Data-saver visitors keep the still cover.
+  const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+  if (!saveData && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          const v = e.target as HTMLVideoElement;
+          if (e.isIntersecting) {
+            if (!v.src && v.dataset.src) v.src = v.dataset.src;
+            v.play().then(() => v.classList.add('is-on')).catch(() => {});
+          } else {
+            v.pause();
+          }
+        }
+      },
+      { rootMargin: '120px 0px' },
+    );
+    document.querySelectorAll<HTMLVideoElement>('.site video.clip').forEach((v) => io.observe(v));
   }
 </script>
 

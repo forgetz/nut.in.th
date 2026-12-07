@@ -1,0 +1,79 @@
+[
+  {
+    "name": "site-nebula",
+    "image": "src/assets/sites/nebula.jpg",
+    "width": 864,
+    "height": 480,
+    "seconds": 6,
+    "seed": 9501,
+    "loop": true,
+    "crf": 26,
+    "prompt": "Very slow, calm, continuous motion: the glowing red and teal gas of the nebula drifts very gently, faint stars twinkle softly. The camera is completely still and locked off. The overall image stays exactly the same; only very subtle, slow motion. No zoom, no pan, no movement of large shapes, no new objects, no flashing, no transformation, no fire, no explosion."
+  },
+  {
+    "name": "site-lunax",
+    "image": "src/assets/sites/lunax.jpg",
+    "width": 864,
+    "height": 480,
+    "seconds": 6,
+    "seed": 9502,
+    "loop": true,
+    "crf": 26,
+    "prompt": "Very slow, calm, continuous motion: tiny gentle ripples shimmer across the calm golden sea, the soft haze glows, the full moon stays perfectly still. The camera is completely still and locked off. The overall image stays exactly the same; only very subtle, slow motion. No zoom, no pan, no movement of large shapes, no new objects, no flashing, no transformation, no fire, no explosion."
+  },
+  {
+    "name": "site-hyperion-b",
+    "image": "src/assets/sites/hyperion.jpg",
+    "width": 864,
+    "height": 480,
+    "seconds": 6,
+    "seed": 9603,
+    "loop": true,
+    "crf": 26,
+    "prompt": "Extremely subtle motion only: a few tiny background stars twinkle faintly. The grey moon and the ringed planet behind it stay perfectly still. This is a still photograph that barely moves: every object keeps exactly the same position, size, shape, color and brightness for the whole clip. The camera is completely still and locked off. No zoom, no pan, no rotation, no objects appearing or disappearing, no change of sky color, no flashing, no transformation."
+  },
+  {
+    "name": "site-24fps",
+    "image": "src/assets/sites/24fps.jpg",
+    "width": 864,
+    "height": 480,
+    "seconds": 6,
+    "seed": 9504,
+    "loop": true,
+    "crf": 26,
+    "prompt": "Very slow, calm, continuous motion: the warm projector light beam flickers softly, fine dust particles float slowly through the beam. The camera is completely still and locked off. The overall image stays exactly the same; only very subtle, slow motion. No zoom, no pan, no movement of large shapes, no new objects, no flashing, no transformation, no fire, no explosion."
+  },
+  {
+    "name": "site-polaris-b",
+    "image": "src/assets/sites/polaris.jpg",
+    "width": 864,
+    "height": 480,
+    "seconds": 6,
+    "seed": 9605,
+    "loop": true,
+    "crf": 26,
+    "prompt": "Extremely subtle motion only: the circular star trails in the bright blue sky shimmer very faintly. The sky stays the same bright blue, the mountain silhouette stays perfectly still. This is a still photograph that barely moves: every object keeps exactly the same position, size, shape, color and brightness for the whole clip. The camera is completely still and locked off. No zoom, no pan, no rotation, no objects appearing or disappearing, no change of sky color, no flashing, no transformation."
+  },
+  {
+    "name": "space-saturn-b",
+    "image": "src/assets/space/saturn.jpg",
+    "width": 1344,
+    "height": 768,
+    "seconds": 6,
+    "seed": 9606,
+    "loop": true,
+    "crf": 26,
+    "prompt": "Extremely subtle motion only: a faint soft glint of light travels slowly along the rings, tiny stars twinkle. The planet and rings stay perfectly still. This is a still photograph that barely moves: every object keeps exactly the same position, size, shape, color and brightness for the whole clip. The camera is completely still and locked off. No zoom, no pan, no rotation, no objects appearing or disappearing, no change of sky color, no flashing, no transformation."
+  },
+  {
+    "name": "space-galaxy",
+    "image": "src/assets/space/galaxy.jpg",
+    "width": 1344,
+    "height": 768,
+    "seconds": 6,
+    "seed": 9507,
+    "loop": true,
+    "crf": 26,
+    "prompt": "Very slow, calm, continuous motion: the spiral galaxy glows softly and rotates almost imperceptibly, faint stars twinkle. The camera is completely still and locked off. The overall image stays exactly the same; only very subtle, slow motion. No zoom, no pan, no movement of large shapes, no new objects, no flashing, no transformation, no fire, no explosion."
+  }
+]
